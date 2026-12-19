@@ -579,6 +579,40 @@ def sitemap():
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
 
+def llms_txt():
+    """llms.txt (llmstxt.org): plain summary for AI assistants, built from the same copy as the site."""
+    import re as _re
+    strip = lambda x: _re.sub(r"<[^>]+>", "", x)
+    e, f = T["en"], T["fr"]
+    lang_names = {"fr": "French", "en": "English", "es": "Spanish"}
+    out = [f"# {CFG['brand']}", "",
+           f"> {strip(e['home_desc'])} Website in French (main language), English and Spanish.", "",
+           strip(e["hero_lead"]), "",
+           "## Key facts", "",
+           f"- Services: {', '.join(e['svc'][x]['name'] for x in SERVICES)}",
+           f"- Area: all of Switzerland, all 26 cantons; international moves to and from Switzerland",
+           "- One team for the whole project, one contact, fixed price in writing before work starts",
+           "- Free quote; languages spoken: French, English, Spanish",
+           f"- Phone / WhatsApp: {CFG['phone_display']}",
+           f"- Email: {CFG['email']}",
+           f"- Quote request: {abs_url(home_url('fr'))}#contact", "",
+           "## Services", ""]
+    for x in SERVICES:
+        sv = e["svc"][x]
+        out.append(f"- [{sv['name']}]({abs_url(svc_url('en', x))}): {strip(sv['short'])} {strip(sv['lead'])}")
+        out.append(f"  - French: {abs_url(svc_url('fr', x))} · Spanish: {abs_url(svc_url('es', x))}")
+        incl = [strip(i[0] if isinstance(i, (list, tuple)) else i) for i in sv.get("incl", [])]
+        if incl: out.append(f"  - Includes: {'; '.join(incl)}")
+    out += ["", f"- International moves: {strip(INTL['en']['p'])}", "",
+            "## Areas served", "", strip(e["areas_lead"]), ""]
+    out += [f"- {a}: {b}" for a, b in e["provinces"]]
+    out += ["", "## Pages", ""]
+    out += [f"- [Home, {lang_names[l]}]({abs_url(home_url(l))})" for l in LANGS]
+    out += [f"- [Sitemap]({D}/sitemap.xml)", "", "## FAQ", ""]
+    for q, a in e["faq"]:
+        out += [f"### {strip(q)}", "", strip(a), ""]
+    return "\n".join(out).rstrip() + "\n"
+
 def write(rel, s):
     if rel.startswith("fr/"):
         for ch in "?!:;":
@@ -594,5 +628,6 @@ if __name__ == "__main__":
     write("index.html", page_root())
     write("404.html", page_404())
     write("sitemap.xml", sitemap())
+    write("llms.txt", llms_txt())
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {D}/sitemap.xml\n")
     print("built", 1 + len(LANGS) * (1 + len(SERVICES)), "pages")

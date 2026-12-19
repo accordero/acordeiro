@@ -544,7 +544,7 @@ def page_root():
 <meta property="og:image" content="{D}/assets/img/og-fr.jpg">
 <link rel="stylesheet" href="/assets/css/site.css?v={V}">
 <script>
-(function(){{try{{if(location.search.indexOf('stay')>-1)return;var s=localStorage.getItem('lang');var n=(s||navigator.language||'fr').slice(0,2).toLowerCase();var m={{fr:'/fr/',en:'/en/',es:'/es/'}};location.replace(m[n]||'/en/');}}catch(e){{}}}})();
+(function(){{try{{if(location.search.indexOf('stay')>-1)return;var s=localStorage.getItem('lang');var n=(s||navigator.language||'fr').slice(0,2).toLowerCase();var m={{fr:'/fr/',en:'/en/',es:'/es/'}};location.replace(m[n]||'/fr/');}}catch(e){{}}}})();
 </script>
 <style>.root{{min-height:100vh;display:grid;place-items:center;padding:40px 20px;background:var(--paper)}}.root__box{{display:grid;gap:22px;justify-items:center;text-align:center;max-width:420px;width:100%}}.root__box img{{width:110px}}.root__links{{display:grid;gap:10px;width:100%}}.root__links .btn{{justify-content:space-between;background:#fff}}</style>
 </head>

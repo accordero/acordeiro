@@ -310,23 +310,26 @@ def page_home(l):
     feats = "".join(f'<li><span class="feat__ic">{ic(i)}</span><span><b>{a}</b><span>{b}</span></span></li>' for i, a, b in t["feats"])
     # ---------------- HERO
     out += f'''<main id="main">
-<section class="hero">
+<section class="hx">
+<svg class="hx__roof" viewBox="0 0 600 300" aria-hidden="true"><path d="M20 290 300 34l280 256" fill="none" stroke="currentColor" stroke-width="3"/></svg>
 <div class="wrap">
-<div class="hero__grid">
-<div class="hero__copy">
-<span class="chip">{ic("pin")}{t["chip"]}</span>
+<div class="hx__grid">
+<div class="hx__copy">
+<span class="chip chip--dark">{ic("pin")}{t["chip"]}</span>
 <h1>{t["hero_h1"]}</h1>
 <p class="lead">{t["hero_lead"]}</p>
 <div class="hero__cta">
 <a class="btn btn--primary" href="#{ids["contact"]}"><span class="lg">{t["cta_long"]}</span><span class="sm">{SHORT[l][0]}</span>{ic("arrow")}</a>
-<a class="btn btn--ghost" href="{wa_link(l)}" target="_blank" rel="noopener">{ic("wa")}<span class="lg">{t["wa_btn"]}</span><span class="sm">{SHORT[l][1]}</span></a>
+<a class="btn btn--light" href="{wa_link(l)}" target="_blank" rel="noopener">{ic("wa")}<span class="lg">{t["wa_btn"]}</span><span class="sm">{SHORT[l][1]}</span></a>
 </div>
 <div class="hero__langs"><span>{t["served_in"]}</span>{flags}</div>
 </div>
-<div class="hv hv--logo">
-<img class="hv__logo" src="/assets/img/logo-mark.svg" width="404" height="360" alt="{CFG["brand"]}" fetchpriority="high">
-<div class="hv__badge"><span class="hv__badge-ic">{ic("truck")}</span><span><b>{t["badge_dark"][0]}</b>{t["badge_dark"][1]}</span></div>
-<div class="hv__card"><span class="hv__card-ic">{ic("wa")}</span><span><b>{t["badge_light"][0]}</b>{t["badge_light"][1]}</span></div>
+<div class="hx__vis">
+<div class="hx__shape" aria-hidden="true"></div>
+<div class="hx__photo">{img("moving-wrapped-furniture", t["hero_alt"], "(min-width:960px) 460px, 80vw", eager=True)}</div>
+<div class="hx__seal"><img src="/assets/img/logo-mark.svg" width="101" height="90" alt="{CFG["brand"]}"></div>
+<div class="hx__card"><span class="hv__card-ic">{ic("wa")}</span><span><b>{t["badge_light"][0]}</b>{t["badge_light"][1]}</span></div>
+<div class="hx__badge"><span class="hv__badge-ic">{ic("truck")}</span><span><b>{t["badge_dark"][0]}</b>{t["badge_dark"][1]}</span></div>
 </div>
 </div>
 <ul class="feats">{feats}</ul>
@@ -354,8 +357,8 @@ def page_home(l):
 </section>
 '''
     # ---------------- FACTS band
-    facts = "".join(f'<li><span class="fact__ic">{ic(i)}</span><span class="fact__n">{n}</span><span class="fact__l">{lb}</span></li>' for i, n, lb in t["facts"])
-    out += f'''<section class="facts" aria-label="{esc(t["band_foot"])}"><div class="wrap"><ul class="facts__list">{facts}</ul></div></section>
+    facts = "".join(f'<li><span class="fx__ic">{ic(i)}</span><span class="fx__n">{n}</span><span class="fx__l">{lb}</span></li>' for i, n, lb in t["facts"])
+    out += f'''<section class="fx" aria-label="{esc(t["band_foot"])}"><div class="wrap"><div class="fx__card">{img("moving-truck-loaded", "", "100vw", cls="fx__bg")}<ul class="fx__list">{facts}</ul></div></div></section>
 '''
     # ---------------- COMBO (why us) + CTA card
     flow = "".join(f'<li><span class="cb__top"><span class="cb__n">{i+1}</span><em>{w}</em></span><b>{h}</b><span>{p}</span></li>' for i, (w, h, p) in enumerate(t["flow"]))

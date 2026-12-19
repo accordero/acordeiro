@@ -358,11 +358,8 @@ def page_home(l):
 <a class="btn btn--light" href="{wa_link(l)}" target="_blank" rel="noopener">{ic("wa")}<span class="lg">{t["wa_btn"]}</span><span class="sm">{SHORT[l][1]}</span></a>
 </div>
 </div>
-<div class="hx__vis">
-<div class="hx__circle">{img("moving-boxes-room", "", "(min-width:960px) 380px, 60vw", eager=True)}</div>
-{BRUSH}
-<img class="hx__person" src="/assets/img/hero-mover-600.webp" srcset="/assets/img/hero-mover-480.webp 480w, /assets/img/hero-mover-600.webp 600w" sizes="(min-width:960px) 330px, 50vw" width="600" height="1043" alt="{esc(t["hero_alt"])}" fetchpriority="high">
-<div class="hx__badge"><b>{t["hx_badge"][0]}</b><span>{t["hx_badge"][1]}<br>{t["hx_badge"][2]}</span></div>
+<div class="hx__vis hx__vis--logo">
+<div class="hx__logo"><img src="/assets/img/logo-mark-light.svg" width="101" height="90" alt="{CFG["brand"]}" fetchpriority="high"><span class="hx__logo-name">{CFG["brand"]}</span><span class="hx__logo-sub">{t["brand_sub"]}</span></div>
 </div>
 </div>
 </div>

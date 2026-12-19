@@ -941,3 +941,23 @@ html,body{overflow-x:clip}
   .mo,.mo--l,.mo--r,.mo--z,.mo-img img{opacity:1!important;transform:none!important}
   .cm.mo-wait .cm__p,.cm.mo-wait .cm__pin,.cm.mo-wait .cm__labels{opacity:1}
 }
+
+/* ===== v11 hero: big logo only (client request) ===== */
+.hx__vis--logo{aspect-ratio:auto;clip-path:none;transform:none!important;display:grid;place-items:center;max-width:none;width:100%;margin:0}
+.hx__vis--logo::after{display:none!important}
+.hx__logo{display:grid;justify-items:center;text-align:center;gap:6px}
+.hx__logo img{width:clamp(180px,24vw,340px);height:auto;margin-bottom:18px;animation:mCircle 1.2s var(--ease) .2s both}
+.hx__logo-name{font-family:var(--f-head);font-stretch:112%;font-weight:800;color:#fff;font-size:clamp(2rem,3.6vw,3.3rem);line-height:1;letter-spacing:-.02em;animation:mUp 1s var(--ease) .45s both}
+.hx__logo-sub{color:#AEB4BD;font-size:clamp(.95rem,1.2vw,1.1rem);letter-spacing:.01em;animation:mUp 1s var(--ease) .6s both}
+@media (min-width:960px){
+  .hx__grid{align-items:center}
+  .hx__copy{padding-bottom:72px}
+  .hx__vis--logo{align-self:center;padding-bottom:72px}
+}
+@media (max-width:959px){
+  .hx__vis--logo{width:100%;min-width:0;max-width:none;margin:0 0 28px}
+  .hx__logo{gap:4px}
+  .hx__logo img{width:min(46vw,calc(100svh - 520px));min-width:120px;margin-bottom:12px}
+  .hx__logo-name{font-size:1.7rem}
+  .hx__logo-sub{font-size:.88rem}
+}

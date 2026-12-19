@@ -835,3 +835,21 @@ html,body{overflow-x:clip}
 .hx__brush{left:-20%;top:4%;width:100%}
 .hx__badge{left:-18%;bottom:15%}
 .hx__person{left:22%}
+
+/* ===== v8 first fold: hero fills the screen, feature bar overlaps its base ===== */
+@media (min-width:960px){
+  .hx{display:flex;flex-direction:column;min-height:calc(100svh - 150px);padding-top:clamp(28px,4vh,56px)}
+  .hx>.wrap{flex:1;display:flex;flex-direction:column}
+  .hx__grid{flex:1}
+  .hx__copy{align-self:center;padding-bottom:84px}
+  .hx__vis{width:min(600px,calc(100svh - 200px));max-width:none}
+  .fbar{position:relative;z-index:3;margin-top:-58px;padding-top:0;background:linear-gradient(180deg,transparent 58px,var(--paper) 58px)}
+}
+@media (min-width:960px){
+  .hx__grid{grid-template-columns:1.12fr .88fr;gap:32px}
+  .hx h1{font-size:clamp(2.3rem,3.4vw,3.15rem);line-height:1.04}
+  .hx__copy{gap:20px}
+  .hx__badge{left:-2%;bottom:24%}
+}
+@media (min-width:960px){.hx__badge{left:-17%;bottom:11%;padding:12px 18px 12px 16px}.hx__badge b{font-size:2.3rem}}
+@media (min-width:960px){.hx__badge{bottom:19%}}

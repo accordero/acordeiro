@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Static site generator. Run:  python site/_build/build.py"""
 import json, os, html
-from content import CFG, LANGS, HREFLANG, OG_LOCALE, LANG_LABEL, LANG_NAME, SERVICES, SLUGS, ICON, SVC_IMG, T, PROV_CODES, CITIES, STRIP_EXTRA
+from content import CFG, LANGS, HREFLANG, OG_LOCALE, LANG_LABEL, LANG_NAME, SERVICES, SLUGS, ICON, SVC_IMG, T, PROV_CODES, CITIES, STRIP_EXTRA, INTL
 import math
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,6 +28,7 @@ P = {
  "plus": '<path d="M12 5v14M5 12h14"/>',
  "phone": '<path d="M5 4h3.5l1.6 4.2-2.2 1.4a11 11 0 0 0 6.5 6.5l1.4-2.2 4.2 1.6V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z"/>',
  "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
+ "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/>',
  "pin": '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
  "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
  "doc": '<path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/>',
@@ -78,7 +79,7 @@ def head(l, title, desc, path, alternates, og_img, ld):
 {alt_links}
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#272529">
-<meta name="geo.region" content="CA">
+<meta name="geo.region" content="{CFG["country_code"]}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{CFG["brand"]}">
 <meta property="og:title" content="{esc(title)}">
@@ -180,7 +181,7 @@ def faq_block(l, items, h2, lead, sid=None):
 
 CAR_LBL = {"fr": ("Photo précédente", "Photo suivante"), "en": ("Previous photo", "Next photo"), "es": ("Foto anterior", "Foto siguiente")}
 SHORT_SEND = {"fr": "Envoyer", "en": "Send", "es": "Enviar"}
-SHORT = {"fr": ("Soumission", "WhatsApp"), "en": ("Get a quote", "WhatsApp"), "es": ("Cotizar", "WhatsApp")}
+SHORT = {"fr": ("Devis", "WhatsApp"), "en": ("Get a quote", "WhatsApp"), "es": ("Presupuesto", "WhatsApp")}
 
 def steps_block(l, paper=False):
     t = T[l]
@@ -241,20 +242,12 @@ def contact_block(l, with_steps=False):
 '''
 
 
-MAP = json.load(open(os.path.join(ROOT, "_build", "canada_map.json")))
+MAP = json.load(open(os.path.join(ROOT, "_build", "swiss_map.json")))
 def _proj(lon, lat):
-    R = math.radians
-    p1, p2, lat0, lon0 = R(49), R(77), R(63.390675), R(-91.866667)
-    n = math.log(math.cos(p1)/math.cos(p2)) / math.log(math.tan(math.pi/4+p2/2)/math.tan(math.pi/4+p1/2))
-    F = math.cos(p1)*math.tan(math.pi/4+p1/2)**n/n
-    rho0 = F/math.tan(math.pi/4+lat0/2)**n
-    rho = F/math.tan(math.pi/4+R(lat)/2)**n
-    t = n*(R(lon)-lon0)
-    x, y = rho*math.sin(t), -(rho0-rho*math.cos(t))
     pr = MAP["proj"]
-    return (x-pr["minx"])*pr["s"], (y-pr["miny"])*pr["s"]
+    return (lon*pr["k"]-pr["minx"])*pr["s"], (-lat-pr["miny"])*pr["s"]
 
-def canada_map(l):
+def country_map(l):
     t = T[l]
     served = {c for g in PROV_CODES for c in g}
     paths = "".join(f'<path class="{"cm__p" if k in served else "cm__t"}" data-prov="{k}" d="{d}"/>' for k, d in MAP["prov"].items())
@@ -265,10 +258,11 @@ def canada_map(l):
         if lab:
             dx, dy, anc = lab
             labels += f'<text x="{x+dx:.0f}" y="{y+dy:.0f}" text-anchor="{anc}">{esc(names[l])}</text>'
+    off = f'<span><i class="off"></i>{t["map_legend_off"]}</span>' if t.get("map_legend_off") else ""
     return (f'<figure class="cm"><svg viewBox="0 0 {MAP["w"]} {MAP["h"]:.0f}" role="img" aria-label="{esc(t["map_alt"])}">'
-            f'<defs><linearGradient id="cmg" x1="0" y1="380" x2="0" y2="856" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3FA2DA"/><stop offset="1" stop-color="#253B97"/></linearGradient></defs>'
+            f'<defs><linearGradient id="cmg" x1="0" y1="0" x2="0" y2="{MAP["h"]:.0f}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3FA2DA"/><stop offset="1" stop-color="#253B97"/></linearGradient></defs>'
             f'<g class="cm__land">{paths}</g><g class="cm__pins">{pins}</g><g class="cm__labels">{labels}</g></svg>'
-            f'<figcaption class="cm__legend"><span><i class="on"></i>{t["map_legend_on"]}</span><span><i class="off"></i>{t["map_legend_off"]}</span></figcaption></figure>')
+            f'<figcaption class="cm__legend"><span><i class="on"></i>{t["map_legend_on"]}</span>{off}</figcaption></figure>')
 
 ROOF = ('<svg class="{cls}" viewBox="0 0 600 300" aria-hidden="true"><defs><linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">'
         '<stop offset="0" stop-color="#3FA2DA"/><stop offset="1" stop-color="#253B97"/></linearGradient></defs>'
@@ -288,7 +282,7 @@ def ld_business(l):
         "description": t["home_desc"],
         "telephone": CFG["phone_tel"],
         "email": CFG["email"],
-        "areaServed": {"@type": "Country", "name": "Canada"},
+        "areaServed": {"@type": "Country", "name": CFG["country"]},
         "knowsLanguage": ["fr", "en", "es"],
         "priceRange": "$$",
         "hasOfferCatalog": {
@@ -329,12 +323,8 @@ def page_home(l):
 </div>
 <div class="hero__langs"><span>{t["served_in"]}</span>{flags}</div>
 </div>
-<div class="hv">
-<svg class="hv__ring" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="hvg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FA2DA"/><stop offset="1" stop-color="#253B97"/></linearGradient></defs>
-<path d="M14.6 72A42 42 0 1 1 85.4 72" fill="none" stroke="url(#hvg)" stroke-width="5.2" stroke-linecap="butt"/>
-<path d="M22 80.5A42 42 0 0 0 52 92" fill="none" stroke="#272529" stroke-width="5.2"/></svg>
-<svg class="hv__roof" viewBox="0 0 100 40" aria-hidden="true"><path d="M4 38 50 4l46 34" fill="none" stroke="#272529" stroke-width="3.2"/></svg>
-<div class="hv__house">{img("moving-wrapped-furniture", t["hero_alt"], "(min-width:960px) 420px, 80vw", eager=True)}</div>
+<div class="hv hv--logo">
+<img class="hv__logo" src="/assets/img/logo-mark.svg" width="404" height="360" alt="{CFG["brand"]}" fetchpriority="high">
 <div class="hv__badge"><span class="hv__badge-ic">{ic("truck")}</span><span><b>{t["badge_dark"][0]}</b>{t["badge_dark"][1]}</span></div>
 <div class="hv__card"><span class="hv__card-ic">{ic("wa")}</span><span><b>{t["badge_light"][0]}</b>{t["badge_light"][1]}</span></div>
 </div>
@@ -347,7 +337,7 @@ def page_home(l):
     cards = ""
     for s in SERVICES:
         sv = t["svc"][s]
-        cards += f'''<article class="sc rv">
+        cards += f'''<article class="sc rv">{f'<span class="sc__tag">{ic("globe")}{INTL[l]["tag"]}</span>' if s == "moving" else ""}
 <a class="sc__img" href="{svc_url(l, s)}" tabindex="-1" aria-hidden="true">{img(SVC_IMG[s]["card"], sv["hero_alt"], "(min-width:1100px) 280px, (min-width:640px) 45vw, 100vw")}</a>
 <div class="sc__body">
 <span class="sc__ic">{ic(ICON[s])}</span>
@@ -393,7 +383,7 @@ def page_home(l):
 '''
     # ---------------- GALLERY
     work = "".join(f'<figure class="gl__i">{img(k, c, "(min-width:860px) 260px, 86vw")}</figure>' for k, c in t["work"][:6])
-    out += f'''<section class="sec sec--paper" id="{ids["realisations"]}" aria-labelledby="work-h">
+    out += f'''<section class="sec sec--dark" id="{ids["realisations"]}" aria-labelledby="work-h">
 <div class="wrap">
 <div class="sec-head sec-head--row"><h2 id="work-h">{t["work_h2"]}</h2><p class="lead">{t["work_lead"]}</p></div>
 <div class="glc rv" data-car role="region" aria-roledescription="carousel" aria-label="{t["work_h2"]}">
@@ -422,13 +412,13 @@ def page_home(l):
 </div>
 </div>
 </div>
-<div class="ar__map rv">{canada_map(l)}</div>
+<div class="ar__map rv">{country_map(l)}</div>
 </div>
 </section>
 """
     # ---------------- FAQ (two columns)
     qs = "".join(f'<details><summary>{esc(q)}{ic("plus")}</summary><p>{esc(a)}</p></details>' for q, a in t["faq"])
-    out += f'''<section class="sec sec--paper" id="{ids["faq"]}" aria-labelledby="faq-h">
+    out += f'''<section class="sec sec--dark" id="{ids["faq"]}" aria-labelledby="faq-h">
 <div class="wrap">
 <div class="sec-head sec-head--c"><h2 id="faq-h">{t["faq_h2"]}</h2><p class="lead">{t["faq_lead"]}</p></div>
 <div class="faq faq--2 rv">{qs}</div>
@@ -447,7 +437,7 @@ def page_service(l, s):
         {"@type": "ListItem", "position": 2, "name": sv["name"], "item": abs_url(svc_url(l, s))}]}
     svc_ld = {"@context": "https://schema.org", "@type": "Service", "name": sv["h1"], "serviceType": sv["name"],
               "description": sv["desc"], "url": abs_url(svc_url(l, s)), "inLanguage": HREFLANG[l],
-              "provider": {"@id": f"{D}/#business"}, "areaServed": {"@type": "Country", "name": "Canada"}}
+              "provider": {"@id": f"{D}/#business"}, "areaServed": {"@type": "Country", "name": CFG["country"]}}
     biz = ld_business(l)
     out = head(l, sv["title"], sv["desc"], svc_url(l, s), alternates, f"/assets/img/og-{l}.jpg", [biz, svc_ld, crumbs_ld, ld_faq(sv["faq"])])
     out += header(l, alternates, False)
@@ -456,6 +446,8 @@ def page_service(l, s):
     n = len(shots)
     CL = {"fr": ("Photos du service", "Photo précédente", "Photo suivante"), "en": ("Service photos", "Previous photo", "Next photo"), "es": ("Fotos del servicio", "Foto anterior", "Foto siguiente")}[l]
     slides = "".join(f'<li class="car__s" aria-label="{i + 1} / {n}">{img(k, a, "(min-width:860px) 640px, 86vw")}</li>' for i, (k, a) in enumerate(shots))
+    intl_box = (f'<div class="intl rv"><span class="intl__ic">{ic("globe")}</span><div class="intl__txt"><span class="intl__tag">{INTL[l]["tag"]}</span><h3>{INTL[l]["h"]}</h3><p>{INTL[l]["p"]}</p></div>'
+                f'<a class="btn btn--primary" href="#{ids["contact"]}">{INTL[l]["btn"]}{ic("arrow")}</a></div>') if s == "moving" else ""
     strip = f'''<div class="car rv" data-car role="region" aria-roledescription="carousel" aria-label="{CL[0]}">
 <ul class="car__track" tabindex="0">{slides}</ul>
 <div class="car__bar"><span class="car__count"><b data-car-i>1</b> / {n}</span><div class="car__nav"><button class="car__btn" type="button" data-car-prev aria-label="{CL[1]}">{ic("arrow")}</button><button class="car__btn" type="button" data-car-next aria-label="{CL[2]}">{ic("arrow")}</button></div></div>
@@ -482,10 +474,11 @@ def page_service(l, s):
 <div class="wrap">
 <div class="sec-head"><h2 id="incl-h">{t["incl_h2"]}</h2></div>
 <ul class="incl rv">{incl}</ul>
+{intl_box}
 {strip}
 </div>
 </section>
-{steps_block(l)}
+{steps_block(l).replace('<section class="sec"', '<section class="sec sec--dark"', 1)}
 '''
     out += faq_block(l, sv["faq"], t["faq_h2"], t["faq_lead"]).replace('<section class="sec"', '<section class="sec sec--paper"', 1)
     out += f'''<section class="sec" aria-labelledby="where-h">
@@ -504,11 +497,11 @@ def page_root():
     links = "\n".join(f'<a class="btn btn--ghost" href="/{x}/" hreflang="{HREFLANG[x]}" lang="{HREFLANG[x]}"><span>{LANG_NAME[x]}</span>{ic("arrow")}</a>' for x in LANGS)
     alt_links = "\n".join(f'<link rel="alternate" hreflang="{HREFLANG[x]}" href="{abs_url(u)}">' for x, u in alternates.items())
     return f'''<!DOCTYPE html>
-<html lang="fr-CA">
+<html lang="fr-CH">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{CFG["brand"]} | Déménagement · Moving · Mudanzas · Canada</title>
+<title>{CFG["brand"]} | Déménagement · Moving · Mudanzas · Suisse</title>
 <meta name="description" content="{esc(T["fr"]["home_desc"])}">
 <link rel="canonical" href="{D}/">
 {alt_links}
@@ -526,7 +519,7 @@ def page_root():
 <main class="root"><div class="root__box">
 <img src="/assets/img/logo-mark.svg" width="110" height="98" alt="{CFG["brand"]}">
 <h1 style="font-size:1.6rem">{CFG["brand"]}</h1>
-<p class="lead">Déménagement, ménage et rénovation · Moving, cleaning and renovation · Mudanzas, limpieza y renovación — Canada</p>
+<p class="lead">Déménagement, nettoyage et rénovation · Moving, cleaning and renovation · Mudanzas, limpieza y renovación — Suisse</p>
 <div class="root__links">{links}</div>
 </div></main>
 </body>
@@ -534,7 +527,7 @@ def page_root():
 '''
 
 def page_404():
-    return f'''<!DOCTYPE html><html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 | {CFG["brand"]}</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/img/logo-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/css/site.css?v={V}"></head>
+    return f'''<!DOCTYPE html><html lang="fr-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>404 | {CFG["brand"]}</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/img/logo-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/css/site.css?v={V}"></head>
 <body><main style="min-height:100vh;display:grid;place-items:center;padding:40px 20px;background:var(--paper)"><div style="display:grid;gap:18px;justify-items:center;text-align:center;max-width:460px">
 <img src="/assets/img/logo-mark.svg" width="96" height="86" alt="{CFG["brand"]}"><h1 style="font-size:2rem">404</h1>
 <p class="lead">Page introuvable · Page not found · Página no encontrada</p>

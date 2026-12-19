@@ -357,7 +357,6 @@ def page_home(l):
 <a class="btn btn--primary" href="#{ids["contact"]}"><span class="lg">{t["cta_long"]}</span><span class="sm">{SHORT[l][0]}</span>{ic("arrow")}</a>
 <a class="btn btn--light" href="{wa_link(l)}" target="_blank" rel="noopener">{ic("wa")}<span class="lg">{t["wa_btn"]}</span><span class="sm">{SHORT[l][1]}</span></a>
 </div>
-<div class="hero__langs"><span>{t["served_in"]}</span>{flags}</div>
 </div>
 <div class="hx__vis">
 <div class="hx__circle">{img("moving-boxes-room", "", "(min-width:960px) 380px, 60vw", eager=True)}</div>

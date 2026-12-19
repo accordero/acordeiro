@@ -870,3 +870,74 @@ html,body{overflow-x:clip}
   .hx>.wrap{flex:1;display:flex;flex-direction:column;justify-content:center}
   .hx__copy{padding-bottom:0}
 }
+.hx .lead strong{color:#fff;font-weight:650}
+
+/* =====================================================================
+   v10 MOTION: hero intro, staggered reveals, counters, parallax, map
+   ===================================================================== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--ease-pop:cubic-bezier(.34,1.56,.64,1)}
+
+/* hero intro (CSS only, ends in the normal state) */
+@keyframes mUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+@keyframes mCircle{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes mPaint{from{clip-path:circle(0% at 30% 60%)}to{clip-path:circle(85% at 50% 50%)}}
+@keyframes mRise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@keyframes mPop{from{opacity:0;transform:translateY(14px) scale(.86)}to{opacity:1;transform:none}}
+@keyframes mFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.hx .chip{animation:mUp .9s var(--ease) .05s both}
+.hx h1{animation:mUp 1s var(--ease) .15s both}
+.hx .lead{animation:mUp 1s var(--ease) .3s both}
+.hx .hero__cta{animation:mUp 1s var(--ease) .45s both}
+.hx__circle{animation:mCircle 1.3s var(--ease) .2s both}
+.hx__brush{animation:mPaint 1.4s var(--ease) .35s both}
+.hx__person{animation:mRise 1.2s var(--ease) .5s both}
+.hx__badge{animation:mPop .8s var(--ease-pop) 1s both,mFloat 6s ease-in-out 1.9s infinite}
+.fbar .feats{animation:mUp 1s var(--ease) .7s both}
+.sp-hero .crumbs{animation:mFade .8s var(--ease) both}
+.sp-hero h1{animation:mUp 1s var(--ease) .1s both}
+.sp-hero .lead{animation:mUp 1s var(--ease) .25s both}
+.sp-hero .hero__cta{animation:mUp 1s var(--ease) .4s both}
+.sp-hero__photo{animation:mCircle 1.3s var(--ease) .2s both}
+
+/* scroll reveal (classes are added by JS, so no-JS shows everything) */
+.rv{transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.mo{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease) calc(var(--i,0)*90ms),transform .9s var(--ease) calc(var(--i,0)*90ms),translate .35s var(--ease),box-shadow .35s,border-color .35s}
+.mo.mo-in{opacity:1;transform:none}
+.mo--l{transform:translateX(-32px)}
+.mo--r{transform:translateX(32px)}
+.mo--z{transform:scale(.94)}
+.mo-img img{transform:scale(1.12);transition:transform 1.6s var(--ease)}
+.mo-img.mo-in img{transform:none}
+
+/* cards: hover on `translate` so it never fights the reveal transform */
+.sc{transition:translate .35s var(--ease),box-shadow .35s,border-color .35s}
+.sc:hover{transform:none;translate:0 -6px}
+.sc.mo{transition:opacity .9s var(--ease) calc(var(--i,0)*90ms),transform .9s var(--ease) calc(var(--i,0)*90ms),translate .35s var(--ease),box-shadow .35s,border-color .35s}
+.sc__img img{transition:transform .8s var(--ease)}
+.sc:hover .sc__img img{transform:scale(1.06)}
+.btn svg{transition:transform .35s var(--ease)}
+.btn--primary:hover svg{transform:translateX(4px)}
+.btn{transition:background-color .25s,color .25s,border-color .25s,box-shadow .35s var(--ease),translate .35s var(--ease)}
+.btn--primary:hover{translate:0 -2px;box-shadow:0 14px 28px -14px rgba(43,86,192,.75)}
+.link-arrow svg{transition:transform .35s var(--ease)}
+.link-arrow:hover svg{transform:translateX(4px)}
+
+/* counters */
+.fx__n,.hx__badge b{font-variant-numeric:tabular-nums}
+
+/* map: cantons fill one by one, pins drop in */
+@keyframes mCanton{from{opacity:0}to{opacity:1}}
+@keyframes mPin{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.cm.mo-wait .cm__p,.cm.mo-wait .cm__pin,.cm.mo-wait .cm__labels{opacity:0}
+.cm.mo-go .cm__p{animation:mCanton .7s var(--ease) calc(var(--i,0)*35ms) both}
+.cm.mo-go .cm__pin{transform-box:fill-box;transform-origin:center;animation:mPin .7s var(--ease-pop) calc(.9s + var(--i,0)*70ms) both}
+.cm.mo-go .cm__labels{animation:mFade .8s var(--ease) 1.5s both}
+
+/* parallax uses the independent `translate` property */
+.hx__circle,.hx__brush,.hx__person{will-change:translate}
+
+@media (prefers-reduced-motion:reduce){
+  .mo,.mo--l,.mo--r,.mo--z,.mo-img img{opacity:1!important;transform:none!important}
+  .cm.mo-wait .cm__p,.cm.mo-wait .cm__pin,.cm.mo-wait .cm__labels{opacity:1}
+}

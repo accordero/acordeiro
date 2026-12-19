@@ -328,7 +328,6 @@ def page_home(l):
 <div class="hx__shape" aria-hidden="true"></div>
 <div class="hx__photo">{img("moving-wrapped-furniture", t["hero_alt"], "(min-width:960px) 460px, 80vw", eager=True)}</div>
 <div class="hx__seal"><img src="/assets/img/logo-mark.svg" width="101" height="90" alt="{CFG["brand"]}"></div>
-<div class="hx__card"><span class="hv__card-ic">{ic("wa")}</span><span><b>{t["badge_light"][0]}</b>{t["badge_light"][1]}</span></div>
 <div class="hx__badge"><span class="hv__badge-ic">{ic("truck")}</span><span><b>{t["badge_dark"][0]}</b>{t["badge_dark"][1]}</span></div>
 </div>
 </div>

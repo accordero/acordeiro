@@ -264,6 +264,43 @@ def country_map(l):
             f'<g class="cm__land">{paths}</g><g class="cm__pins">{pins}</g><g class="cm__labels">{labels}</g></svg>'
             f'<figcaption class="cm__legend"><span><i class="on"></i>{t["map_legend_on"]}</span>{off}</figcaption></figure>')
 
+
+# ------------------------------------------------------------------ hero brush stroke (deterministic)
+def _brush(seed=11):
+    import math, random
+    r = random.Random(seed)
+    P0, C, P1 = (40, 520), (250, 300), (580, 150)
+    def at(t):
+        x = (1-t)**2*P0[0] + 2*(1-t)*t*C[0] + t*t*P1[0]; y = (1-t)**2*P0[1] + 2*(1-t)*t*C[1] + t*t*P1[1]
+        dx = 2*(1-t)*(C[0]-P0[0]) + 2*t*(P1[0]-C[0]); dy = 2*(1-t)*(C[1]-P0[1]) + 2*t*(P1[1]-C[1])
+        m = math.hypot(dx, dy); return x, y, dx/m, dy/m
+    N, top, bot = 48, [], []
+    for i in range(N+1):
+        t = i/N; x, y, tx, ty = at(t); nx, ny = -ty, tx
+        w = 118*(.78 + .22*math.sin(math.pi*t))
+        top.append((x+nx*(w+r.uniform(-3, 3)), y+ny*(w+r.uniform(-3, 3))))
+        bot.append((x-nx*(w+r.uniform(-3, 3)), y-ny*(w+r.uniform(-3, 3))))
+    def cap(a, b, t, sign, spiky):
+        _, _, tx, ty = at(t); pts = []
+        K = 22 if spiky else 10
+        for k in range(1, K):
+            s_ = k/K; px = a[0]+(b[0]-a[0])*s_; py = a[1]+(b[1]-a[1])*s_
+            d = (r.uniform(10, 70) if k % 2 else r.uniform(0, 14)) if spiky else 26*math.sin(math.pi*s_)+r.uniform(-4, 4)
+            pts.append((px+sign*tx*d, py+sign*ty*d))
+        return pts
+    poly = top + cap(top[-1], bot[-1], 1, 1, False) + bot[::-1] + cap(bot[0], top[0], 0, -1, True)
+    d = "M" + " ".join(f"{x:.0f} {y:.0f}" for x, y in poly) + "Z"
+    streaks = ""
+    for _ in range(9):
+        off = r.uniform(-100, 100); t0 = r.uniform(0, .35); t1 = r.uniform(.55, 1); pts = []
+        for j in range(12):
+            t = t0+(t1-t0)*j/11; x, y, tx, ty = at(t); pts.append(f"{x-ty*off:.0f} {y+tx*off:.0f}")
+        streaks += f'<path d="M{" L".join(pts)}" stroke="{r.choice(["#fff", "#17161A"])}" stroke-opacity="{r.uniform(.05, .14):.2f}" stroke-width="{r.uniform(2, 7):.1f}" fill="none" stroke-linecap="round"/>'
+    return ('<svg class="hx__brush" viewBox="0 0 640 640" aria-hidden="true"><defs><linearGradient id="hxb" x1="40" y1="520" x2="600" y2="140" gradientUnits="userSpaceOnUse">'
+            '<stop offset="0" stop-color="#253B97"/><stop offset="1" stop-color="#3FA2DA"/></linearGradient><clipPath id="hxc"><path d="' + d + '"/></clipPath></defs>'
+            f'<path d="{d}" fill="url(#hxb)"/><g clip-path="url(#hxc)">{streaks}</g></svg>')
+BRUSH = _brush()
+
 ROOF = ('<svg class="{cls}" viewBox="0 0 600 300" aria-hidden="true"><defs><linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">'
         '<stop offset="0" stop-color="#3FA2DA"/><stop offset="1" stop-color="#253B97"/></linearGradient></defs>'
         '<path d="M14 292 300 30l286 262" fill="none" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="miter"/></svg>')
@@ -325,10 +362,10 @@ def page_home(l):
 <div class="hero__langs"><span>{t["served_in"]}</span>{flags}</div>
 </div>
 <div class="hx__vis">
-<div class="hx__shape" aria-hidden="true"></div>
-<div class="hx__photo">{img("moving-wrapped-furniture", t["hero_alt"], "(min-width:960px) 460px, 80vw", eager=True)}</div>
-<div class="hx__seal"><img src="/assets/img/logo-mark.svg" width="101" height="90" alt="{CFG["brand"]}"></div>
-<div class="hx__badge"><span class="hv__badge-ic">{ic("truck")}</span><span><b>{t["badge_dark"][0]}</b>{t["badge_dark"][1]}</span></div>
+<div class="hx__circle">{img("moving-boxes-room", "", "(min-width:960px) 380px, 60vw", eager=True)}</div>
+{BRUSH}
+<img class="hx__person" src="/assets/img/hero-mover-600.webp" srcset="/assets/img/hero-mover-480.webp 480w, /assets/img/hero-mover-600.webp 600w" sizes="(min-width:960px) 330px, 50vw" width="600" height="1043" alt="{esc(t["hero_alt"])}" fetchpriority="high">
+<div class="hx__badge"><b>{t["hx_badge"][0]}</b><span>{t["hx_badge"][1]}<br>{t["hx_badge"][2]}</span></div>
 </div>
 </div>
 <ul class="feats">{feats}</ul>
@@ -356,8 +393,8 @@ def page_home(l):
 </section>
 '''
     # ---------------- FACTS band
-    facts = "".join(f'<li><span class="fx__ic">{ic(i)}</span><span class="fx__n">{n}</span><span class="fx__l">{lb}</span></li>' for i, n, lb in t["facts"])
-    out += f'''<section class="fx" aria-label="{esc(t["band_foot"])}"><div class="wrap"><div class="fx__card">{img("moving-truck-loaded", "", "100vw", cls="fx__bg")}<ul class="fx__list">{facts}</ul></div></div></section>
+    facts = "".join(f'<li><span class="fx__n">{n}</span><span class="fx__l">{lb}</span></li>' for i, n, lb in t["facts"] if n != "26")
+    out += f'''<section class="fx"><div class="wrap"><div class="fx__row"><p class="fx__h">{t["band_foot"]}</p><ul class="fx__list">{facts}</ul></div></div></section>
 '''
     # ---------------- COMBO (why us) + CTA card
     flow = "".join(f'<li><span class="cb__top"><span class="cb__n">{i+1}</span><em>{w}</em></span><b>{h}</b><span>{p}</span></li>' for i, (w, h, p) in enumerate(t["flow"]))

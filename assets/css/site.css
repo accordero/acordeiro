@@ -865,3 +865,8 @@ html,body{overflow-x:clip}
 }
 @media (max-width:640px){.hx__vis{width:calc(100svh - 410px);min-width:250px}}
 @media (max-width:959px){.hx__vis{width:min(100%,calc(100svh - 340px))}}@media (max-width:640px){.hx__vis{width:min(100%,calc(100svh - 340px))}}
+@media (max-width:959px){
+  .hx{display:flex;flex-direction:column;min-height:calc(100svh - 65px);padding-bottom:24px}
+  .hx>.wrap{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .hx__copy{padding-bottom:0}
+}

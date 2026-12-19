@@ -807,3 +807,31 @@ html,body{overflow-x:clip}
 .hx__vis::after{display:none}
 .fx{padding-top:0}
 @media (max-width:599px){.fx__list li{padding:0 6px}.fx__l{font-size:.84rem;margin:0 auto}}
+
+/* ===== v7 hero composition (person grounded on hero bottom) ===== */
+.hx{background:#1D1C20;padding-bottom:0}
+.hx__grid{align-items:end}
+.hx__copy{padding-bottom:clamp(48px,6vw,96px)}
+.hx__vis{max-width:600px;aspect-ratio:1/1.02;margin:0 0 0 auto;clip-path:inset(-100vh -100vw 0 -100vw)}
+.hx__circle{right:-16%;left:auto;top:4%;width:84%;background:#2A292D}
+.hx__brush{left:-8%;right:auto;top:10%;bottom:auto;width:76%;transform:none}
+.hx__person{left:20%;bottom:0;height:97%}
+.hx__badge{left:-4%;bottom:15%;background:#fff}
+.fbar{background:var(--paper);padding:clamp(28px,3vw,40px) 0 0}
+.fbar .feats{margin-top:0}
+@media (max-width:959px){
+  .hx__copy{padding-bottom:28px}
+  .hx__vis{margin:0 auto;width:min(100%,calc(100svh - 480px));aspect-ratio:1/1.02;max-width:380px}
+  .hx__circle{right:-10%}
+  .hx__brush{left:-4%}
+}
+@media (max-width:640px){.hx__vis{width:calc(100svh - 520px);min-width:210px}}
+.hx__roof{display:none}
+.hx__circle{right:-26%;top:8%;width:94%}
+.hx__brush{left:-12%;top:6%;width:90%}
+.hx__person{z-index:2;left:18%}
+.hx__badge{z-index:1;left:-6%;bottom:16%}
+@media (max-width:959px){.hx__circle{right:-18%}.hx__brush{left:-8%}}
+.hx__brush{left:-20%;top:4%;width:100%}
+.hx__badge{left:-18%;bottom:15%}
+.hx__person{left:22%}

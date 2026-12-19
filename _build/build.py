@@ -266,39 +266,37 @@ def country_map(l):
 
 
 # ------------------------------------------------------------------ hero brush stroke (deterministic)
-def _brush(seed=11):
+def _brush(seed=5):
+    """Round paint dab: wobbly circle, ragged rim, dry-brush bristles flicking out top-left and bottom."""
     import math, random
     r = random.Random(seed)
-    P0, C, P1 = (40, 520), (250, 300), (580, 150)
-    def at(t):
-        x = (1-t)**2*P0[0] + 2*(1-t)*t*C[0] + t*t*P1[0]; y = (1-t)**2*P0[1] + 2*(1-t)*t*C[1] + t*t*P1[1]
-        dx = 2*(1-t)*(C[0]-P0[0]) + 2*t*(P1[0]-C[0]); dy = 2*(1-t)*(C[1]-P0[1]) + 2*t*(P1[1]-C[1])
-        m = math.hypot(dx, dy); return x, y, dx/m, dy/m
-    N, top, bot = 48, [], []
-    for i in range(N+1):
-        t = i/N; x, y, tx, ty = at(t); nx, ny = -ty, tx
-        w = 118*(.78 + .22*math.sin(math.pi*t))
-        top.append((x+nx*(w+r.uniform(-3, 3)), y+ny*(w+r.uniform(-3, 3))))
-        bot.append((x-nx*(w+r.uniform(-3, 3)), y-ny*(w+r.uniform(-3, 3))))
-    def cap(a, b, t, sign, spiky):
-        _, _, tx, ty = at(t); pts = []
-        K = 22 if spiky else 10
-        for k in range(1, K):
-            s_ = k/K; px = a[0]+(b[0]-a[0])*s_; py = a[1]+(b[1]-a[1])*s_
-            d = (r.uniform(10, 70) if k % 2 else r.uniform(0, 14)) if spiky else 26*math.sin(math.pi*s_)+r.uniform(-4, 4)
-            pts.append((px+sign*tx*d, py+sign*ty*d))
-        return pts
-    poly = top + cap(top[-1], bot[-1], 1, 1, False) + bot[::-1] + cap(bot[0], top[0], 0, -1, True)
-    d = "M" + " ".join(f"{x:.0f} {y:.0f}" for x, y in poly) + "Z"
-    streaks = ""
-    for _ in range(9):
-        off = r.uniform(-100, 100); t0 = r.uniform(0, .35); t1 = r.uniform(.55, 1); pts = []
-        for j in range(12):
-            t = t0+(t1-t0)*j/11; x, y, tx, ty = at(t); pts.append(f"{x-ty*off:.0f} {y+tx*off:.0f}")
-        streaks += f'<path d="M{" L".join(pts)}" stroke="{r.choice(["#fff", "#17161A"])}" stroke-opacity="{r.uniform(.05, .14):.2f}" stroke-width="{r.uniform(2, 7):.1f}" fill="none" stroke-linecap="round"/>'
-    return ('<svg class="hx__brush" viewBox="0 0 640 640" aria-hidden="true"><defs><linearGradient id="hxb" x1="40" y1="520" x2="600" y2="140" gradientUnits="userSpaceOnUse">'
+    cx, cy, R, N = 320, 320, 225, 220
+    ph = [r.uniform(0, 6.3) for _ in range(3)]
+    def bristle(a):  # angles (deg) where the brush drags out
+        d = math.degrees(a) % 360
+        for c, wdt, ln in ((200, 34, 34), (255, 18, 22), (105, 26, 28), (335, 12, 14)):
+            if abs((d - c + 180) % 360 - 180) < wdt:
+                return ln * math.cos(math.radians((d - c) / wdt * 90))
+        return 0
+    pts = []
+    for i in range(N):
+        a = 2*math.pi*i/N
+        rr = R*(1 + .05*math.sin(2*a+ph[0]) + .035*math.sin(5*a+ph[1]) + .02*math.sin(9*a+ph[2])) + r.uniform(-5, 5)
+        bl = bristle(a)
+        if bl: rr += r.uniform(.25, 1)*bl if i % 2 else r.uniform(0, .25)*bl
+        pts.append((cx+rr*math.cos(a), cy+rr*math.sin(a)))
+    d = "M" + " ".join(f"{x:.0f} {y:.0f}" for x, y in pts) + "Z"
+    tex = ""
+    for _ in range(14):  # curved brush-hair streaks
+        rad = r.uniform(40, 215); a0 = r.uniform(0, 6.3); sw = r.uniform(.5, 1.6)
+        x0, y0 = cx+rad*math.cos(a0), cy+rad*math.sin(a0); x1, y1 = cx+rad*math.cos(a0+sw), cy+rad*math.sin(a0+sw)
+        tex += (f'<path d="M{x0:.0f} {y0:.0f}A{rad:.0f} {rad:.0f} 0 0 1 {x1:.0f} {y1:.0f}" stroke="{r.choice(["#fff", "#fff", "#14213F"])}" '
+                f'stroke-opacity="{r.uniform(.06, .16):.2f}" stroke-width="{r.uniform(2, 9):.1f}" fill="none" stroke-linecap="round"/>')
+    dots = "".join(f'<circle cx="{cx+(R+r.uniform(20, 70))*math.cos(t):.0f}" cy="{cy+(R+r.uniform(20, 70))*math.sin(t):.0f}" r="{r.uniform(2, 6):.1f}"/>'
+                   for t in [math.radians(r.uniform(170, 240)) for _ in range(6)])
+    return ('<svg class="hx__brush" viewBox="0 0 640 640" aria-hidden="true"><defs><linearGradient id="hxb" x1="140" y1="560" x2="520" y2="80" gradientUnits="userSpaceOnUse">'
             '<stop offset="0" stop-color="#253B97"/><stop offset="1" stop-color="#3FA2DA"/></linearGradient><clipPath id="hxc"><path d="' + d + '"/></clipPath></defs>'
-            f'<path d="{d}" fill="url(#hxb)"/><g clip-path="url(#hxc)">{streaks}</g></svg>')
+            f'<path d="{d}" fill="url(#hxb)"/><g clip-path="url(#hxc)">{tex}</g><g fill="#3FA2DA" opacity=".85">{dots}</g></svg>')
 BRUSH = _brush()
 
 ROOF = ('<svg class="{cls}" viewBox="0 0 600 300" aria-hidden="true"><defs><linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">'
@@ -368,9 +366,9 @@ def page_home(l):
 <div class="hx__badge"><b>{t["hx_badge"][0]}</b><span>{t["hx_badge"][1]}<br>{t["hx_badge"][2]}</span></div>
 </div>
 </div>
-<ul class="feats">{feats}</ul>
 </div>
 </section>
+<section class="fbar"><div class="wrap"><ul class="feats">{feats}</ul></div></section>
 '''
     # ---------------- SERVICES (one row)
     cards = ""

@@ -1,0 +1,39 @@
+SITE GC CORDEIRO — como publicar
+================================
+
+1. Envie para a hospedagem TODO o conteúdo desta pasta, EXCETO:
+   _build/   e   _imgmeta.json
+   (o index.html precisa ficar na raiz do domínio acordeiro.ch)
+
+2. Para alterar textos, telefone, e-mail ou domínio:
+   edite _build/content.py (bloco CFG no topo) e rode:
+       python _build/build.py
+
+3. Depois de publicar:
+   - Google Search Console: adicione o domínio e envie /sitemap.xml
+   - Google Business Profile: necessário para aparecer no Google Maps no Canadá
+
+==================================================================
+FORMULÁRIO → E-MAIL (Vercel + Resend)
+==================================================================
+O formulário envia para /api/quote (arquivo api/quote.js), que manda
+o pedido por e-mail usando o Resend.
+
+1. Resend (resend.com), conta do cliente:
+   - Domains > Add domain > acordeiro.ch
+   - Copiar os registros DNS (SPF, DKIM) para o painel do domínio e
+     esperar ficar "Verified".
+   - API Keys > Create API Key (permissão "Sending access").
+
+2. Vercel > Projeto > Settings > Environment Variables:
+   RESEND_API_KEY = re_xxxxxxxx           (obrigatório)
+   MAIL_FROM      = GC Cordeiro <site@acordeiro.ch>
+   MAIL_TO        = info@acordeiro.ch     (opcional, já é o padrão)
+   Depois: Deployments > Redeploy.
+
+3. Testar: enviar o formulário do site e ver se chega em info@acordeiro.ch.
+   Responder ao e-mail responde direto ao cliente quando ele preencheu
+   um e-mail no campo "Téléphone ou courriel".
+
+Sem o domínio verificado, o Resend só entrega para o e-mail dono da
+conta Resend (remetente onboarding@resend.dev) — serve só para teste.

@@ -1,0 +1,846 @@
+# -*- coding: utf-8 -*-
+"""All site copy, per language. Edit text here, then run build.py."""
+
+CFG = {
+    "domain": "https://acordeiro.ch",      # change once, everything follows
+    "brand": "GC Cordeiro",
+    "phone_display": "+41 76 290 40 28",
+    "phone_tel": "+41762904028",
+    "wa": "41762904028",
+    "email": "info@acordeiro.ch",
+    "year": "2026",
+}
+
+LANGS = ["fr", "en", "es"]
+HREFLANG = {"fr": "fr-CA", "en": "en-CA", "es": "es-CA"}
+OG_LOCALE = {"fr": "fr_CA", "en": "en_CA", "es": "es_LA"}
+LANG_LABEL = {"fr": "FR", "en": "EN", "es": "ES"}
+LANG_NAME = {"fr": "Français", "en": "English", "es": "Español"}
+
+SERVICES = ["moving", "cleaning", "renovation", "clearout"]
+SLUGS = {
+    "moving":     {"fr": "demenagement", "en": "moving",       "es": "mudanzas"},
+    "cleaning":   {"fr": "menage",       "en": "cleaning",     "es": "limpieza"},
+    "renovation": {"fr": "renovation",   "en": "renovation",   "es": "renovacion"},
+    "clearout":   {"fr": "debarras",     "en": "junk-removal", "es": "vaciado"},
+}
+ICON = {"moving": "truck", "cleaning": "bucket", "renovation": "roller", "clearout": "boxout"}
+
+# image key -> used across pages
+SVC_IMG = {
+    "moving":     {"card": "moving-boxes-room", "hero": "moving-wrapped-furniture", "strip": ["moving-truck-loaded", "moving-boxes-room", "moving-boxes-stacked"]},
+    "cleaning":   {"card": "tile-floor-marble",        "hero": "tile-floor-marble",        "strip": ["cleaning-floor-machine", "kitchen-clean", "oak-floor-empty-room"]},
+    "renovation": {"card": "living-room-renovated",    "hero": "living-room-renovated",    "strip": ["parquet-after", "wall-tiling", "patio-tiles"]},
+    "clearout":   {"card": "garage-concrete",          "hero": "garage-concrete",          "strip": ["moving-truck-loaded-2", "moving-boxes-stacked", "oak-floor-empty-room"]},
+}
+
+T = {}
+
+# ---------------------------------------------------------------- FRANÇAIS (Canada)
+T["fr"] = {
+    "brand_sub": "Déménagement · Ménage · Rénovation",
+    "skip": "Aller au contenu",
+    "menu": "Menu",
+    "nav": [("services", "Services"), ("realisations", "Réalisations"), ("regions", "Régions"), ("faq", "FAQ"), ("contact", "Contact")],
+    "ids": {"services": "services", "realisations": "realisations", "regions": "regions", "faq": "faq", "contact": "contact"},
+    "cta": "Soumission gratuite",
+    "cta_long": "Demander une soumission",
+    "wa_btn": "Écrire sur WhatsApp",
+    "see_service": "Voir le service",
+    "home": "Accueil",
+    "home_title": "Déménagement, ménage et rénovation au Canada | GC Cordeiro",
+    "home_desc": "Déménageurs, ménage de fin de bail, rénovation et débarras partout au Canada. Une seule équipe et un prix fixe écrit. Soumission gratuite.",
+    "hero_h1": 'Déménagement, ménage et rénovation <span class="hl">partout au Canada</span>',
+    "hero_lead": "Une seule équipe emballe, transporte, nettoie et remet à neuf. Vous avez un seul contact et un prix fixe, écrit avant de commencer.",
+    "proof": ["Meubles emballés et étiquetés pièce par pièce", "Prix fixe écrit, sans frais cachés", "Logement laissé propre, prêt pour l'inspection"],
+    "hero_note_b": "Étiqueté par pièce",
+    "hero_note": "Chaque meuble est emballé et marqué selon la pièce où il va.",
+    "hero_alt": "Meubles emballés sous film et étiquetés par pièce avant un déménagement",
+    "hero_inset_alt": "Camion de déménagement chargé de boîtes identifiées",
+
+    "svc_h2": "Quatre services, un seul interlocuteur",
+    "svc_lead": "Prenez un service ou combinez-les. Vous gérez un seul rendez-vous au lieu de quatre.",
+
+    "band_h2": "Vous déménagez ? On s'occupe des deux logements.",
+    "band_lead": "Un seul calendrier pour tout, sans coordonner quatre entreprises.",
+    "flow": [
+        ("Avant", "Débarras", "On trie et on évacue ce que vous ne gardez pas."),
+        ("Le jour J", "Déménagement", "Emballage, chargement, transport et installation."),
+        ("Après le départ", "Ménage", "L'ancien logement est nettoyé pour la remise des clés."),
+        ("Dans le nouveau", "Rénovation", "Peinture, planchers ou céramique avant d'emménager."),
+    ],
+    "band_foot": "Une seule soumission pour tout le projet.",
+
+    "steps_h2": "Comment ça se passe",
+    "steps": [
+        ("Vous nous écrivez", "Envoyez quelques photos ou une courte vidéo sur WhatsApp. Une visite est aussi possible."),
+        ("Vous recevez un prix fixe", "Soumission écrite et détaillée : ce qui est inclus, la date et le prix total."),
+        ("On fait le travail", "L'équipe arrive à l'heure prévue. Vous vérifiez tout avant notre départ."),
+    ],
+
+    "work_h2": "Nos chantiers récents",
+    "work_lead": "Photos réelles de nos équipes, sans retouche.",
+    "before": "Avant", "after": "Après",
+    "ba_alt_before": "Parquet usé avant sablage", "ba_alt_after": "Parquet sablé et vernis, fini brillant",
+    "work": [
+        ("tile-floor-marble", "Céramique grand format, effet marbre"),
+        ("living-room-renovated", "Salon rénové, plancher de chêne"),
+        ("wall-tiling", "Mur de douche en céramique"),
+        ("patio-tiles", "Terrasse en dalles de porcelaine"),
+        ("moving-truck-loaded", "Camion chargé, chaque boîte identifiée"),
+        ("groundwork-team", "Préparation du sol sous un abri d'auto"),
+        ("painting-protection", "Planchers protégés avant la peinture"),
+        ("moving-boxes-room", "Pièce emballée, prête au départ"),
+    ],
+
+    "areas_h2": "On se déplace partout au Canada",
+    "areas_lead": "Déménagements locaux, d'une ville à l'autre et entre provinces. Ménage, rénovation et débarras sur place.",
+    "areas_note": "Votre ville n'est pas dans la liste, ou vous êtes dans les territoires ? Écrivez-nous pour confirmer la date.",
+    "provinces": [
+        ("Québec", "Montréal, Québec, Laval, Gatineau, Longueuil, Sherbrooke, Trois-Rivières"),
+        ("Ontario", "Toronto, Ottawa, Mississauga, Hamilton, London, Kitchener"),
+        ("Colombie-Britannique", "Vancouver, Surrey, Burnaby, Victoria, Kelowna"),
+        ("Alberta", "Calgary, Edmonton, Red Deer, Lethbridge"),
+        ("Prairies", "Winnipeg, Saskatoon, Regina, Brandon"),
+        ("Atlantique", "Halifax, Moncton, Fredericton, Saint John, St. John's, Charlottetown"),
+    ],
+
+    "faq_h2": "Questions fréquentes",
+    "faq_lead": "Une autre question ? Écrivez-nous sur WhatsApp.",
+    "faq": [
+        ("Combien coûte un déménagement ?", "Le prix dépend du volume, de la distance, des étages et de l'accès. Envoyez-nous des photos des pièces : vous recevez une soumission écrite avec le prix total avant de confirmer."),
+        ("Fournissez-vous les boîtes et le matériel d'emballage ?", "Oui. Boîtes, couvertures, film, ruban et protection des planchers sont fournis. Vous pouvez aussi emballer vous-même et nous confier le transport."),
+        ("Pouvez-vous faire le ménage le jour même du déménagement ?", "Oui. Dès que le logement est vide, l'équipe de ménage prend le relais. Vous remettez les clés le jour même."),
+        ("Faites-vous les déménagements entre provinces ?", "Oui, partout au Canada. On planifie le trajet, la date de livraison et l'installation à l'arrivée."),
+        ("Combien de temps à l'avance faut-il réserver ?", "Deux à trois semaines en général. Pour le 1er juillet au Québec et les fins de mois, réservez le plus tôt possible."),
+        ("Dans quelles langues pouvez-vous nous servir ?", "En français, en anglais et en espagnol."),
+    ],
+
+    "contact_h2": "Parlez-nous de votre projet",
+    "contact_lead": "Quelques photos suffisent pour une soumission précise. Le plus rapide : WhatsApp.",
+    "ch_wa": ("WhatsApp", "Photos, vidéos et réponses rapides"),
+    "ch_tel": "Téléphone",
+    "ch_mail": "Courriel",
+    "f_name": "Nom", "f_contact": "Téléphone ou courriel", "f_service": "Service", "f_city": "Ville",
+    "f_date": "Date souhaitée", "f_msg": "Détails", "f_choose": "Choisir…", "f_multi": "Plusieurs services",
+    "f_msg_ph": "Ex. : 4 ½ au 2e étage, de Montréal à Laval, environ 30 boîtes",
+    "f_city_ph": "Ex. : Montréal",
+    "f_send": "Envoyer sur WhatsApp", "f_mail": "Par courriel",
+    "f_hint": "Le formulaire ouvre WhatsApp avec votre message déjà rédigé. Rien n'est envoyé sans votre confirmation.",
+    "f_greet": "Bonjour, je souhaite une soumission.",
+    "f_subject": "Demande de soumission",
+
+    "ftr_blurb": "Déménagement, ménage, rénovation et débarras partout au Canada. Une seule équipe, du premier carton à la remise des clés.",
+    "ftr_services": "Services", "ftr_company": "Entreprise", "ftr_contact": "Contact",
+    "rights": "Tous droits réservés.",
+
+    # service pages
+    "incl_h2": "Ce qui est inclus",
+    "where_h2": "Où on intervient",
+    "where_txt": "Partout au Canada, notamment à Montréal, Québec, Gatineau, Toronto, Ottawa, Vancouver, Calgary, Edmonton, Winnipeg et Halifax.",
+    "where_link": "Voir toutes les régions",
+    "related_h2": "Combinez avec",
+    "cta_h2": "Recevez votre prix fixe",
+    "cta_p": "Envoyez quelques photos, on vous répond avec une soumission écrite.",
+
+    "svc": {
+        "moving": {
+            "name": "Déménagement",
+            "short": "Résidentiel et commercial, en ville ou entre provinces.",
+            "ticks": ["Emballage et matériel fournis", "Démontage et remontage des meubles", "Boîtes identifiées par pièce"],
+            "title": "Déménageurs au Canada, local et interprovincial | GC Cordeiro",
+            "desc": "Déménagement résidentiel et commercial partout au Canada : emballage, démontage, transport et installation. Prix fixe écrit. Soumission gratuite.",
+            "h1": "Déménagement résidentiel et commercial partout au Canada",
+            "lead": "On emballe, on démonte, on transporte et on réinstalle. Chaque boîte est identifiée selon la pièce d'arrivée.",
+            "hero_alt": "Meubles emballés et étiquetés, prêts pour le déménagement",
+            "incl": [
+                ("Emballage complet", "Boîtes, couvertures, film et ruban fournis. Vaisselle et objets fragiles emballés à part."),
+                ("Démontage et remontage", "Lits, tables, armoires et étagères démontés puis réinstallés chez vous."),
+                ("Étiquetage par pièce", "Chaque boîte et chaque meuble sont marqués selon la pièce d'arrivée."),
+                ("Protection des lieux", "Planchers, cadres de porte et escaliers protégés dans les deux logements."),
+                ("Local et interprovincial", "Dans la même ville, d'une ville à l'autre ou d'une province à l'autre."),
+                ("Bureaux et commerces", "Déménagement en soirée ou la fin de semaine pour limiter l'arrêt de vos activités."),
+            ],
+            "strip_alt": ["Camion chargé de boîtes et de meubles emballés", "Pièce emballée avant le départ", "Boîtes empilées et meubles protégés"],
+            "faq": [
+                ("Combien de déménageurs viennent le jour J ?", "Ça dépend du volume. La soumission précise le nombre de personnes, le camion et la durée prévue."),
+                ("Déménagez-vous les objets lourds ou fragiles ?", "Oui : électroménagers, miroirs, œuvres et meubles massifs. Signalez-les dans votre demande pour qu'on prévoie le bon matériel."),
+                ("Le 1er juillet, c'est possible ?", "Oui, mais les places partent vite. Réservez dès le printemps pour choisir votre heure."),
+            ],
+        },
+        "cleaning": {
+            "name": "Ménage",
+            "short": "Grand ménage, fin de bail et nettoyage après travaux.",
+            "ticks": ["Logement prêt pour l'inspection", "Poussière de chantier retirée", "Produits et équipement fournis"],
+            "title": "Ménage de fin de bail et après travaux | GC Cordeiro",
+            "desc": "Grand ménage, ménage de fin de bail et nettoyage après travaux partout au Canada. Logement remis prêt pour l'inspection. Soumission gratuite.",
+            "h1": "Ménage de fin de bail, grand ménage et nettoyage après travaux",
+            "lead": "On rend le logement prêt pour l'inspection ou l'emménagement. Cuisine, salle de bain, vitres et planchers inclus.",
+            "hero_alt": "Plancher en céramique effet marbre propre et brillant",
+            "incl": [
+                ("Fin de bail", "Logement nettoyé à fond avant la remise des clés au propriétaire."),
+                ("Après rénovation", "Poussière fine, résidus de peinture et de joints retirés de toutes les surfaces."),
+                ("Cuisine", "Armoires, four, hotte, réfrigérateur et dosseret dégraissés, dedans comme dehors."),
+                ("Salle de bain", "Calcaire, joints, robinetterie et miroirs traités."),
+                ("Planchers", "Aspiration, lavage et entretien adaptés au revêtement : bois, céramique, vinyle."),
+                ("Vitres et détails", "Fenêtres intérieures, rebords, plinthes et portes essuyés."),
+            ],
+            "strip_alt": ["Nettoyage d'un plancher à la machine", "Cuisine nettoyée et dégraissée", "Pièce vide et propre, plancher de bois"],
+            "faq": [
+                ("Apportez-vous les produits et l'équipement ?", "Oui. Produits, aspirateurs et machines à plancher sont fournis."),
+                ("Combien de temps dure un ménage de fin de bail ?", "De quelques heures à une journée selon la taille et l'état du logement. La soumission indique la durée prévue."),
+                ("Faut-il être sur place ?", "Non. Laissez-nous les clés et vérifiez à la fin, en personne ou par photos."),
+            ],
+        },
+        "renovation": {
+            "name": "Rénovation",
+            "short": "Planchers, peinture, céramique et aménagement extérieur.",
+            "ticks": ["Sablage et vernis de planchers", "Peinture intérieure soignée", "Céramique, murs et terrasses"],
+            "title": "Rénovation : planchers, peinture, céramique | GC Cordeiro",
+            "desc": "Sablage de planchers, peinture, pose de céramique et aménagement extérieur partout au Canada. Prix fixe écrit et chantier laissé propre.",
+            "h1": "Rénovation : planchers, peinture, céramique et extérieur",
+            "lead": "Des travaux bien finis, dans les délais annoncés, avec un chantier propre à la fin.",
+            "hero_alt": "Salon rénové avec plancher de chêne clair et grande baie vitrée",
+            "incl": [
+                ("Planchers de bois", "Sablage, teinture et vernis de parquets existants. Pose de bois franc et de flottant."),
+                ("Peinture intérieure", "Murs, plafonds et boiseries, avec protection complète des planchers et des meubles."),
+                ("Céramique", "Planchers, murs de douche et dosserets, du petit au grand format."),
+                ("Terrasses et dalles", "Préparation et nivellement du sol, pose de dalles de porcelaine."),
+                ("Remise en état", "Logement remis à neuf entre deux locataires ou avant une vente."),
+                ("Nettoyage inclus", "Le chantier est nettoyé à la fin. Vous retrouvez un espace prêt à vivre."),
+            ],
+            "strip_alt": ["Parquet sablé et vernis", "Pose de céramique sur un mur de douche", "Terrasse en dalles de porcelaine"],
+            "faq": [
+                ("Faites-vous une visite avant la soumission ?", "Pour la rénovation, oui : on mesure et on vérifie les surfaces. Des photos suffisent pour une première estimation."),
+                ("Fournissez-vous les matériaux ?", "Au choix. On fournit les matériaux ou on pose ceux que vous avez achetés."),
+                ("Peut-on rester dans le logement pendant les travaux ?", "Souvent, oui. On avance pièce par pièce et on protège ce qui doit l'être."),
+            ],
+        },
+        "clearout": {
+            "name": "Débarras",
+            "short": "Maisons, appartements, sous-sols et garages vidés.",
+            "ticks": ["Tri : garder, donner, recycler", "Évacuation et transport", "Lieux laissés propres"],
+            "title": "Débarras de maison et garage au Canada | GC Cordeiro",
+            "desc": "Débarras complet de maisons, appartements, sous-sols et garages. Tri, dons, recyclage et lieux laissés propres. Soumission gratuite.",
+            "h1": "Débarras de maison, d'appartement, de sous-sol et de garage",
+            "lead": "On vide, on trie et on évacue. Ce qui peut servir est donné, le reste est recyclé ou éliminé correctement.",
+            "hero_alt": "Garage vidé, plancher de béton dégagé",
+            "incl": [
+                ("Vidage complet", "Meubles, électroménagers, boîtes et objets accumulés, du grenier au garage."),
+                ("Tri sur place", "À garder, à donner, à recycler : vous décidez, on s'occupe du reste."),
+                ("Dons et recyclage", "Les objets en bon état vont aux organismes. Métal, bois et électronique sont recyclés."),
+                ("Succession et vente", "Logement vidé rapidement après un décès ou avant une mise en vente."),
+                ("Démontage", "Meubles, étagères et petits aménagements démontés pour l'évacuation."),
+                ("Ménage final", "On enchaîne avec le ménage pour remettre les lieux prêts à visiter."),
+            ],
+            "strip_alt": ["Camion rempli de boîtes et de meubles emballés", "Boîtes et meubles prêts à être évacués", "Pièce vide et propre après le débarras"],
+            "faq": [
+                ("Que faites-vous des objets récupérés ?", "On les trie : dons aux organismes, recyclage, puis élimination dans les sites autorisés."),
+                ("Pouvez-vous vider un logement en une journée ?", "Pour un appartement ou une petite maison, c'est souvent possible. La soumission indique le délai."),
+                ("Dois-je trier avant votre arrivée ?", "Non. Indiquez ce que vous gardez, on s'occupe du reste."),
+            ],
+        },
+    },
+    "root_title": "Choisissez votre langue",
+}
+
+# ---------------------------------------------------------------- ENGLISH (Canada)
+T["en"] = {
+    "brand_sub": "Moving · Cleaning · Renovation",
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "nav": [("services", "Services"), ("realisations", "Our work"), ("regions", "Areas"), ("faq", "FAQ"), ("contact", "Contact")],
+    "ids": {"services": "services", "realisations": "our-work", "regions": "areas", "faq": "faq", "contact": "contact"},
+    "cta": "Free quote",
+    "cta_long": "Get a free quote",
+    "wa_btn": "Message us on WhatsApp",
+    "see_service": "See the service",
+    "home": "Home",
+    "home_title": "Movers, Cleaning & Renovation Across Canada | GC Cordeiro",
+    "home_desc": "Movers, move-out cleaning, renovation and junk removal across Canada. One team, one fixed written price. Free quote on WhatsApp.",
+    "hero_h1": 'Moving, cleaning and renovation <span class="hl">across Canada</span>',
+    "hero_lead": "One team packs, moves, cleans and refreshes your space. You deal with one contact and get a fixed price in writing before we start.",
+    "proof": ["Furniture wrapped and labelled room by room", "Fixed written price, no hidden fees", "Place left clean and ready for inspection"],
+    "hero_note_b": "Labelled by room",
+    "hero_note": "Every piece is wrapped and marked for the room it's going to.",
+    "hero_alt": "Furniture wrapped in protective film and labelled by room before a move",
+    "hero_inset_alt": "Moving truck loaded with labelled boxes",
+
+    "svc_h2": "Four services, one point of contact",
+    "svc_lead": "Book one service or combine them. You manage one appointment instead of four.",
+
+    "band_h2": "Moving? We take care of both places.",
+    "band_lead": "One schedule for everything, without coordinating four companies.",
+    "flow": [
+        ("Before", "Junk removal", "We sort and haul away what you're not keeping."),
+        ("Moving day", "Moving", "Packing, loading, transport and setup."),
+        ("After you leave", "Cleaning", "Your old place is cleaned for the key handover."),
+        ("At the new place", "Renovation", "Paint, floors or tile before you move in."),
+    ],
+    "band_foot": "One quote for the whole project.",
+
+    "steps_h2": "How it works",
+    "steps": [
+        ("You message us", "Send a few photos or a short video on WhatsApp. An on-site visit is also possible."),
+        ("You get a fixed price", "A detailed written quote: what's included, the date and the total price."),
+        ("We do the job", "The team arrives on time. You check everything before we leave."),
+    ],
+
+    "work_h2": "Recent projects",
+    "work_lead": "Real photos from our crews, no retouching.",
+    "before": "Before", "after": "After",
+    "ba_alt_before": "Worn parquet before sanding", "ba_alt_after": "Sanded and varnished parquet with a glossy finish",
+    "work": [
+        ("tile-floor-marble", "Large-format marble-look tile"),
+        ("living-room-renovated", "Renovated living room, oak floor"),
+        ("wall-tiling", "Tiled shower wall"),
+        ("patio-tiles", "Porcelain paver patio"),
+        ("moving-truck-loaded", "Truck loaded, every box labelled"),
+        ("groundwork-team", "Groundwork under a carport"),
+        ("painting-protection", "Floors protected before painting"),
+        ("moving-boxes-room", "Room packed and ready to go"),
+    ],
+
+    "areas_h2": "We work across Canada",
+    "areas_lead": "Local, city-to-city and interprovincial moves. Cleaning, renovation and junk removal on site.",
+    "areas_note": "Don't see your city, or you're in the territories? Message us to confirm the date.",
+    "provinces": [
+        ("Quebec", "Montreal, Quebec City, Laval, Gatineau, Longueuil, Sherbrooke, Trois-Rivières"),
+        ("Ontario", "Toronto, Ottawa, Mississauga, Hamilton, London, Kitchener"),
+        ("British Columbia", "Vancouver, Surrey, Burnaby, Victoria, Kelowna"),
+        ("Alberta", "Calgary, Edmonton, Red Deer, Lethbridge"),
+        ("Prairies", "Winnipeg, Saskatoon, Regina, Brandon"),
+        ("Atlantic", "Halifax, Moncton, Fredericton, Saint John, St. John's, Charlottetown"),
+    ],
+
+    "faq_h2": "Frequently asked questions",
+    "faq_lead": "Something else? Message us on WhatsApp.",
+    "faq": [
+        ("How much does a move cost?", "It depends on volume, distance, stairs and access. Send us photos of each room and you'll get a written quote with the total price before you confirm."),
+        ("Do you supply boxes and packing materials?", "Yes. Boxes, blankets, wrap, tape and floor protection are included. You can also pack yourself and leave the transport to us."),
+        ("Can you clean on the same day as the move?", "Yes. As soon as the place is empty, the cleaning crew takes over. You hand back the keys the same day."),
+        ("Do you handle moves between provinces?", "Yes, anywhere in Canada. We plan the route, the delivery date and the setup at your new home."),
+        ("How far ahead should I book?", "Two to three weeks is usually enough. For July 1st in Quebec and month-ends, book as early as you can."),
+        ("Which languages do you speak?", "English, French and Spanish."),
+    ],
+
+    "contact_h2": "Tell us about your project",
+    "contact_lead": "A few photos are enough for an accurate quote. Fastest option: WhatsApp.",
+    "ch_wa": ("WhatsApp", "Photos, videos and quick replies"),
+    "ch_tel": "Phone",
+    "ch_mail": "Email",
+    "f_name": "Name", "f_contact": "Phone or email", "f_service": "Service", "f_city": "City",
+    "f_date": "Preferred date", "f_msg": "Details", "f_choose": "Choose…", "f_multi": "Several services",
+    "f_msg_ph": "E.g. 2-bedroom on the 2nd floor, Toronto to Mississauga, about 30 boxes",
+    "f_city_ph": "E.g. Toronto",
+    "f_send": "Send on WhatsApp", "f_mail": "By email",
+    "f_hint": "The form opens WhatsApp with your message ready to go. Nothing is sent until you confirm.",
+    "f_greet": "Hello, I'd like a quote.",
+    "f_subject": "Quote request",
+
+    "ftr_blurb": "Moving, cleaning, renovation and junk removal across Canada. One team, from the first box to the key handover.",
+    "ftr_services": "Services", "ftr_company": "Company", "ftr_contact": "Contact",
+    "rights": "All rights reserved.",
+
+    "incl_h2": "What's included",
+    "where_h2": "Where we work",
+    "where_txt": "Across Canada, including Montreal, Quebec City, Gatineau, Toronto, Ottawa, Vancouver, Calgary, Edmonton, Winnipeg and Halifax.",
+    "where_link": "See all areas",
+    "related_h2": "Combine with",
+    "cta_h2": "Get your fixed price",
+    "cta_p": "Send a few photos and we'll reply with a written quote.",
+
+    "svc": {
+        "moving": {
+            "name": "Moving",
+            "short": "Residential and commercial, local or between provinces.",
+            "ticks": ["Packing and materials included", "Furniture taken apart and reassembled", "Boxes labelled by room"],
+            "title": "Movers Across Canada, Local & Long Distance | GC Cordeiro",
+            "desc": "Residential and commercial movers across Canada: packing, disassembly, transport and setup. Fixed written price. Free quote.",
+            "h1": "Residential and commercial movers across Canada",
+            "lead": "We pack, take apart, move and set up again. Every box is labelled for the room it's going to.",
+            "hero_alt": "Wrapped and labelled furniture ready for a move",
+            "incl": [
+                ("Full packing", "Boxes, blankets, wrap and tape supplied. Dishes and fragile items packed separately."),
+                ("Disassembly and reassembly", "Beds, tables, wardrobes and shelving taken apart and set up again."),
+                ("Room-by-room labels", "Every box and piece of furniture is marked for its destination room."),
+                ("Property protection", "Floors, door frames and stairs protected at both addresses."),
+                ("Local and interprovincial", "Within your city, city to city or province to province."),
+                ("Offices and stores", "Evening or weekend moves to keep your downtime short."),
+            ],
+            "strip_alt": ["Truck loaded with boxes and wrapped furniture", "Room packed before the move", "Stacked boxes and protected furniture"],
+            "faq": [
+                ("How many movers come on moving day?", "It depends on the volume. Your quote states the crew size, the truck and the expected duration."),
+                ("Do you move heavy or fragile items?", "Yes: appliances, mirrors, artwork and solid furniture. Mention them in your request so we bring the right equipment."),
+                ("Can you move me on July 1st?", "Yes, but slots go fast. Book in spring to pick your time."),
+            ],
+        },
+        "cleaning": {
+            "name": "Cleaning",
+            "short": "Deep cleaning, move-out and post-construction cleaning.",
+            "ticks": ["Ready for the landlord's inspection", "Construction dust removed", "Products and equipment supplied"],
+            "title": "Move-Out & Post-Construction Cleaning | GC Cordeiro",
+            "desc": "Deep cleaning, move-out cleaning and post-construction cleaning across Canada. Your place handed back ready for inspection. Free quote.",
+            "h1": "Move-out, deep and post-construction cleaning",
+            "lead": "We get your place ready for inspection or move-in. Kitchen, bathroom, windows and floors included.",
+            "hero_alt": "Clean, glossy marble-look tile floor",
+            "incl": [
+                ("Move-out cleaning", "A thorough clean before you hand the keys back to the landlord."),
+                ("Post-renovation", "Fine dust, paint and grout residue removed from every surface."),
+                ("Kitchen", "Cabinets, oven, hood, fridge and backsplash degreased inside and out."),
+                ("Bathroom", "Limescale, grout, fixtures and mirrors treated."),
+                ("Floors", "Vacuumed, washed and cared for according to the surface: wood, tile, vinyl."),
+                ("Windows and details", "Interior windows, sills, baseboards and doors wiped down."),
+            ],
+            "strip_alt": ["Floor cleaning with a scrubbing machine", "Clean, degreased kitchen", "Empty, clean room with wood floor"],
+            "faq": [
+                ("Do you bring products and equipment?", "Yes. Products, vacuums and floor machines are supplied."),
+                ("How long does a move-out clean take?", "From a few hours to a full day depending on size and condition. Your quote states the expected time."),
+                ("Do I need to be there?", "No. Leave us the keys and check at the end, in person or by photos."),
+            ],
+        },
+        "renovation": {
+            "name": "Renovation",
+            "short": "Floors, painting, tile and outdoor work.",
+            "ticks": ["Floor sanding and refinishing", "Clean interior painting", "Tile, walls and patios"],
+            "title": "Home Renovation: Floors, Painting, Tile & Patios | GC Cordeiro",
+            "desc": "Floor sanding, painting, tile installation and outdoor work across Canada. Fixed written price and a clean site when we're done.",
+            "h1": "Renovation: floors, painting, tile and outdoor work",
+            "lead": "Well-finished work, on the dates we agree, with a clean site at the end.",
+            "hero_alt": "Renovated living room with light oak floor and large windows",
+            "incl": [
+                ("Hardwood floors", "Sanding, staining and varnishing existing floors. Hardwood and floating floor installation."),
+                ("Interior painting", "Walls, ceilings and trim, with full protection of floors and furniture."),
+                ("Tile", "Floors, shower walls and backsplashes, from small to large format."),
+                ("Patios and pavers", "Ground preparation and levelling, porcelain paver installation."),
+                ("Unit turnovers", "Units refreshed between tenants or before a sale."),
+                ("Cleanup included", "The site is cleaned at the end. You get a space ready to live in."),
+            ],
+            "strip_alt": ["Sanded and varnished parquet", "Tiling a shower wall", "Porcelain paver patio"],
+            "faq": [
+                ("Do you visit before quoting?", "For renovation, yes: we measure and check the surfaces. Photos are enough for a first estimate."),
+                ("Do you supply the materials?", "Your choice. We supply materials or install the ones you bought."),
+                ("Can we stay at home during the work?", "Often, yes. We work room by room and protect what needs protecting."),
+            ],
+        },
+        "clearout": {
+            "name": "Junk removal",
+            "short": "Houses, apartments, basements and garages cleared out.",
+            "ticks": ["Sorting: keep, donate, recycle", "Hauling and transport", "Space left clean"],
+            "title": "Junk Removal & Home Clear-Outs Across Canada | GC Cordeiro",
+            "desc": "Full clear-outs of houses, apartments, basements and garages. Sorting, donation, recycling and a clean space at the end. Free quote.",
+            "h1": "House, apartment, basement and garage clear-outs",
+            "lead": "We empty, sort and haul away. Usable items are donated, the rest is recycled or disposed of properly.",
+            "hero_alt": "Cleared garage with bare concrete floor",
+            "incl": [
+                ("Full clear-out", "Furniture, appliances, boxes and clutter, from attic to garage."),
+                ("On-site sorting", "Keep, donate, recycle: you decide, we handle the rest."),
+                ("Donation and recycling", "Items in good shape go to charities. Metal, wood and electronics are recycled."),
+                ("Estates and sales", "Homes emptied quickly after a death or before listing."),
+                ("Disassembly", "Furniture, shelving and small fixtures taken apart for removal."),
+                ("Final cleaning", "We follow up with cleaning so the place is ready for showings."),
+            ],
+            "strip_alt": ["Truck filled with boxes and wrapped furniture", "Boxes and furniture ready for removal", "Empty, clean room after the clear-out"],
+            "faq": [
+                ("What do you do with the items?", "We sort them: donations to charities, recycling, then disposal at approved sites."),
+                ("Can you clear a home in one day?", "For an apartment or a small house, it's often possible. Your quote states the timeline."),
+                ("Do I need to sort before you arrive?", "No. Just tell us what you're keeping, we take care of the rest."),
+            ],
+        },
+    },
+    "root_title": "Choose your language",
+}
+
+# ---------------------------------------------------------------- ESPAÑOL
+T["es"] = {
+    "brand_sub": "Mudanzas · Limpieza · Renovación",
+    "skip": "Ir al contenido",
+    "menu": "Menú",
+    "nav": [("services", "Servicios"), ("realisations", "Trabajos"), ("regions", "Zonas"), ("faq", "Preguntas"), ("contact", "Contacto")],
+    "ids": {"services": "servicios", "realisations": "trabajos", "regions": "zonas", "faq": "preguntas", "contact": "contacto"},
+    "cta": "Cotización gratis",
+    "cta_long": "Pedir cotización",
+    "wa_btn": "Escribir por WhatsApp",
+    "see_service": "Ver el servicio",
+    "home": "Inicio",
+    "home_title": "Mudanzas, limpieza y renovación en todo Canadá | GC Cordeiro",
+    "home_desc": "Mudanzas, limpieza de fin de contrato, renovación y vaciado de viviendas en todo Canadá. Un solo equipo y un precio fijo por escrito.",
+    "hero_h1": 'Mudanzas, limpieza y renovación <span class="hl">en todo Canadá</span>',
+    "hero_lead": "Un solo equipo embala, transporta, limpia y renueva. Usted trata con un solo contacto y recibe un precio fijo por escrito antes de empezar.",
+    "proof": ["Muebles embalados y etiquetados por habitación", "Precio fijo por escrito, sin cargos ocultos", "Vivienda limpia y lista para la inspección"],
+    "hero_note_b": "Etiquetado por habitación",
+    "hero_note": "Cada mueble se embala y se marca según la habitación de destino.",
+    "hero_alt": "Muebles embalados con film y etiquetados por habitación antes de una mudanza",
+    "hero_inset_alt": "Camión de mudanza cargado con cajas identificadas",
+
+    "svc_h2": "Cuatro servicios, un solo contacto",
+    "svc_lead": "Contrate un servicio o combínelos. Coordina una sola cita en lugar de cuatro.",
+
+    "band_h2": "¿Se muda? Nos ocupamos de las dos viviendas.",
+    "band_lead": "Un solo calendario para todo, sin coordinar cuatro empresas.",
+    "flow": [
+        ("Antes", "Vaciado", "Clasificamos y retiramos lo que no se queda."),
+        ("El día de la mudanza", "Mudanza", "Embalaje, carga, transporte e instalación."),
+        ("Al salir", "Limpieza", "La vivienda anterior queda limpia para entregar las llaves."),
+        ("En la nueva", "Renovación", "Pintura, pisos o cerámica antes de instalarse."),
+    ],
+    "band_foot": "Una sola cotización para todo el proyecto.",
+
+    "steps_h2": "Cómo funciona",
+    "steps": [
+        ("Nos escribe", "Envíe algunas fotos o un video corto por WhatsApp. También podemos visitar el lugar."),
+        ("Recibe un precio fijo", "Cotización escrita y detallada: qué incluye, la fecha y el precio total."),
+        ("Hacemos el trabajo", "El equipo llega a la hora acordada. Usted revisa todo antes de que nos vayamos."),
+    ],
+
+    "work_h2": "Trabajos recientes",
+    "work_lead": "Fotos reales de nuestros equipos, sin retoques.",
+    "before": "Antes", "after": "Después",
+    "ba_alt_before": "Parqué desgastado antes del lijado", "ba_alt_after": "Parqué lijado y barnizado con acabado brillante",
+    "work": [
+        ("tile-floor-marble", "Cerámica de gran formato, efecto mármol"),
+        ("living-room-renovated", "Sala renovada con piso de roble"),
+        ("wall-tiling", "Pared de ducha en cerámica"),
+        ("patio-tiles", "Terraza con losas de porcelanato"),
+        ("moving-truck-loaded", "Camión cargado, cada caja identificada"),
+        ("groundwork-team", "Preparación del suelo bajo una cochera"),
+        ("painting-protection", "Pisos protegidos antes de pintar"),
+        ("moving-boxes-room", "Habitación embalada, lista para salir"),
+    ],
+
+    "areas_h2": "Trabajamos en todo Canadá",
+    "areas_lead": "Mudanzas locales, entre ciudades y entre provincias. Limpieza, renovación y vaciado en el lugar.",
+    "areas_note": "¿No ve su ciudad o está en los territorios? Escríbanos para confirmar la fecha.",
+    "provinces": [
+        ("Quebec", "Montreal, Quebec, Laval, Gatineau, Longueuil, Sherbrooke, Trois-Rivières"),
+        ("Ontario", "Toronto, Ottawa, Mississauga, Hamilton, London, Kitchener"),
+        ("Columbia Británica", "Vancouver, Surrey, Burnaby, Victoria, Kelowna"),
+        ("Alberta", "Calgary, Edmonton, Red Deer, Lethbridge"),
+        ("Praderas", "Winnipeg, Saskatoon, Regina, Brandon"),
+        ("Atlántico", "Halifax, Moncton, Fredericton, Saint John, St. John's, Charlottetown"),
+    ],
+
+    "faq_h2": "Preguntas frecuentes",
+    "faq_lead": "¿Otra duda? Escríbanos por WhatsApp.",
+    "faq": [
+        ("¿Cuánto cuesta una mudanza?", "Depende del volumen, la distancia, los pisos y el acceso. Envíenos fotos de cada habitación y recibirá una cotización escrita con el precio total antes de confirmar."),
+        ("¿Ponen las cajas y el material de embalaje?", "Sí. Cajas, mantas, film, cinta y protección de pisos están incluidos. También puede embalar usted y dejarnos el transporte."),
+        ("¿Pueden limpiar el mismo día de la mudanza?", "Sí. En cuanto la vivienda queda vacía, entra el equipo de limpieza. Entrega las llaves el mismo día."),
+        ("¿Hacen mudanzas entre provincias?", "Sí, en todo Canadá. Planificamos el trayecto, la fecha de entrega y la instalación al llegar."),
+        ("¿Con cuánta anticipación debo reservar?", "En general, dos o tres semanas. Para el 1 de julio en Quebec y los fines de mes, reserve lo antes posible."),
+        ("¿En qué idiomas atienden?", "En español, francés e inglés."),
+    ],
+
+    "contact_h2": "Cuéntenos su proyecto",
+    "contact_lead": "Unas fotos bastan para una cotización precisa. Lo más rápido: WhatsApp.",
+    "ch_wa": ("WhatsApp", "Fotos, videos y respuestas rápidas"),
+    "ch_tel": "Teléfono",
+    "ch_mail": "Correo",
+    "f_name": "Nombre", "f_contact": "Teléfono o correo", "f_service": "Servicio", "f_city": "Ciudad",
+    "f_date": "Fecha deseada", "f_msg": "Detalles", "f_choose": "Elegir…", "f_multi": "Varios servicios",
+    "f_msg_ph": "Ej.: apartamento de 2 habitaciones en un 2.º piso, de Montreal a Laval, unas 30 cajas",
+    "f_city_ph": "Ej.: Montreal",
+    "f_send": "Enviar por WhatsApp", "f_mail": "Por correo",
+    "f_hint": "El formulario abre WhatsApp con su mensaje ya escrito. No se envía nada sin su confirmación.",
+    "f_greet": "Hola, quisiera una cotización.",
+    "f_subject": "Solicitud de cotización",
+
+    "ftr_blurb": "Mudanzas, limpieza, renovación y vaciado de viviendas en todo Canadá. Un solo equipo, de la primera caja a la entrega de llaves.",
+    "ftr_services": "Servicios", "ftr_company": "Empresa", "ftr_contact": "Contacto",
+    "rights": "Todos los derechos reservados.",
+
+    "incl_h2": "Qué incluye",
+    "where_h2": "Dónde trabajamos",
+    "where_txt": "En todo Canadá, incluidas Montreal, Quebec, Gatineau, Toronto, Ottawa, Vancouver, Calgary, Edmonton, Winnipeg y Halifax.",
+    "where_link": "Ver todas las zonas",
+    "related_h2": "Combínelo con",
+    "cta_h2": "Reciba su precio fijo",
+    "cta_p": "Envíe algunas fotos y le respondemos con una cotización por escrito.",
+
+    "svc": {
+        "moving": {
+            "name": "Mudanzas",
+            "short": "Residenciales y comerciales, en la ciudad o entre provincias.",
+            "ticks": ["Embalaje y material incluidos", "Desmontaje y montaje de muebles", "Cajas identificadas por habitación"],
+            "title": "Mudanzas en todo Canadá, locales y de larga distancia",
+            "desc": "Mudanzas residenciales y comerciales en todo Canadá: embalaje, desmontaje, transporte e instalación. Precio fijo por escrito. Cotización gratis.",
+            "h1": "Mudanzas residenciales y comerciales en todo Canadá",
+            "lead": "Embalamos, desmontamos, transportamos y volvemos a instalar. Cada caja va identificada con su habitación de destino.",
+            "hero_alt": "Muebles embalados y etiquetados, listos para la mudanza",
+            "incl": [
+                ("Embalaje completo", "Cajas, mantas, film y cinta incluidos. Vajilla y objetos frágiles embalados aparte."),
+                ("Desmontaje y montaje", "Camas, mesas, armarios y estanterías desmontados y vueltos a montar."),
+                ("Etiquetas por habitación", "Cada caja y cada mueble se marca según la habitación de llegada."),
+                ("Protección del lugar", "Pisos, marcos de puerta y escaleras protegidos en ambas viviendas."),
+                ("Local y entre provincias", "En la misma ciudad, entre ciudades o de una provincia a otra."),
+                ("Oficinas y comercios", "Mudanza en horario nocturno o en fin de semana para no frenar su actividad."),
+            ],
+            "strip_alt": ["Camión cargado con cajas y muebles embalados", "Habitación embalada antes de salir", "Cajas apiladas y muebles protegidos"],
+            "faq": [
+                ("¿Cuántas personas vienen el día de la mudanza?", "Depende del volumen. La cotización indica el número de personas, el camión y la duración prevista."),
+                ("¿Mudan objetos pesados o frágiles?", "Sí: electrodomésticos, espejos, obras de arte y muebles macizos. Indíquelos en su solicitud para traer el equipo adecuado."),
+                ("¿Es posible mudarse el 1 de julio?", "Sí, pero los cupos se agotan rápido. Reserve en primavera para elegir su horario."),
+            ],
+        },
+        "cleaning": {
+            "name": "Limpieza",
+            "short": "Limpieza a fondo, de fin de contrato y después de obra.",
+            "ticks": ["Lista para la inspección", "Polvo de obra eliminado", "Productos y equipo incluidos"],
+            "title": "Limpieza de fin de contrato y post obra | GC Cordeiro",
+            "desc": "Limpieza a fondo, de fin de contrato y después de obra en todo Canadá. Vivienda entregada lista para la inspección. Cotización gratis.",
+            "h1": "Limpieza de fin de contrato, a fondo y después de obra",
+            "lead": "Dejamos la vivienda lista para la inspección o para mudarse. Cocina, baño, ventanas y pisos incluidos.",
+            "hero_alt": "Piso de cerámica efecto mármol limpio y brillante",
+            "incl": [
+                ("Fin de contrato", "Limpieza a fondo antes de devolver las llaves al propietario."),
+                ("Después de obra", "Polvo fino y restos de pintura y juntas retirados de todas las superficies."),
+                ("Cocina", "Muebles, horno, campana, refrigerador y salpicadero desengrasados por dentro y por fuera."),
+                ("Baño", "Sarro, juntas, grifería y espejos tratados."),
+                ("Pisos", "Aspirado, lavado y cuidado según el material: madera, cerámica, vinilo."),
+                ("Ventanas y detalles", "Ventanas interiores, alféizares, zócalos y puertas limpios."),
+            ],
+            "strip_alt": ["Limpieza de piso con máquina", "Cocina limpia y desengrasada", "Habitación vacía y limpia con piso de madera"],
+            "faq": [
+                ("¿Traen los productos y el equipo?", "Sí. Productos, aspiradoras y máquinas para pisos están incluidos."),
+                ("¿Cuánto dura una limpieza de fin de contrato?", "De unas horas a un día, según el tamaño y el estado de la vivienda. La cotización indica la duración prevista."),
+                ("¿Tengo que estar presente?", "No. Déjenos las llaves y revise al final, en persona o por fotos."),
+            ],
+        },
+        "renovation": {
+            "name": "Renovación",
+            "short": "Pisos, pintura, cerámica y exteriores.",
+            "ticks": ["Lijado y barnizado de pisos", "Pintura interior cuidada", "Cerámica, paredes y terrazas"],
+            "title": "Renovación: pisos, pintura y cerámica | GC Cordeiro",
+            "desc": "Lijado de pisos, pintura, colocación de cerámica y exteriores en todo Canadá. Precio fijo por escrito y obra entregada limpia.",
+            "h1": "Renovación: pisos, pintura, cerámica y exteriores",
+            "lead": "Trabajos bien terminados, en los plazos acordados, con la obra limpia al final.",
+            "hero_alt": "Sala renovada con piso de roble claro y ventanales",
+            "incl": [
+                ("Pisos de madera", "Lijado, tinte y barniz de pisos existentes. Colocación de madera maciza y flotante."),
+                ("Pintura interior", "Paredes, techos y molduras, con protección completa de pisos y muebles."),
+                ("Cerámica", "Pisos, paredes de ducha y salpicaderos, de pequeño a gran formato."),
+                ("Terrazas y losas", "Preparación y nivelación del suelo, colocación de losas de porcelanato."),
+                ("Puesta a punto", "Viviendas renovadas entre inquilinos o antes de una venta."),
+                ("Limpieza incluida", "La obra se limpia al final. Recibe un espacio listo para vivir."),
+            ],
+            "strip_alt": ["Parqué lijado y barnizado", "Colocación de cerámica en una pared de ducha", "Terraza con losas de porcelanato"],
+            "faq": [
+                ("¿Visitan antes de cotizar?", "Para renovación, sí: medimos y revisamos las superficies. Con fotos basta para una primera estimación."),
+                ("¿Ponen los materiales?", "Como prefiera. Ponemos los materiales o instalamos los que usted compró."),
+                ("¿Podemos seguir en casa durante la obra?", "Muchas veces, sí. Avanzamos habitación por habitación y protegemos lo necesario."),
+            ],
+        },
+        "clearout": {
+            "name": "Vaciado",
+            "short": "Casas, apartamentos, sótanos y garajes vaciados.",
+            "ticks": ["Clasificación: guardar, donar, reciclar", "Retiro y transporte", "Espacio limpio al final"],
+            "title": "Vaciado de casas, sótanos y garajes en todo Canadá | GC Cordeiro",
+            "desc": "Vaciado completo de casas, apartamentos, sótanos y garajes. Clasificación, donación, reciclaje y espacio limpio al final. Cotización gratis.",
+            "h1": "Vaciado de casas, apartamentos, sótanos y garajes",
+            "lead": "Vaciamos, clasificamos y retiramos. Lo que sirve se dona y el resto se recicla o se elimina correctamente.",
+            "hero_alt": "Garaje vacío con piso de concreto despejado",
+            "incl": [
+                ("Vaciado completo", "Muebles, electrodomésticos, cajas y objetos acumulados, del ático al garaje."),
+                ("Clasificación en el lugar", "Guardar, donar, reciclar: usted decide y nosotros nos encargamos del resto."),
+                ("Donación y reciclaje", "Lo que está en buen estado va a organizaciones. Metal, madera y electrónica se reciclan."),
+                ("Herencias y ventas", "Viviendas vaciadas rápido tras un fallecimiento o antes de vender."),
+                ("Desmontaje", "Muebles, estanterías y pequeñas instalaciones desmontados para retirarlos."),
+                ("Limpieza final", "Seguimos con la limpieza para dejar el lugar listo para visitas."),
+            ],
+            "strip_alt": ["Camión lleno de cajas y muebles embalados", "Cajas y muebles listos para retirar", "Habitación vacía y limpia tras el vaciado"],
+            "faq": [
+                ("¿Qué hacen con los objetos?", "Los clasificamos: donación a organizaciones, reciclaje y eliminación en sitios autorizados."),
+                ("¿Pueden vaciar una vivienda en un día?", "Para un apartamento o una casa pequeña, muchas veces sí. La cotización indica el plazo."),
+                ("¿Tengo que clasificar antes de que lleguen?", "No. Díganos qué se queda y nosotros nos ocupamos del resto."),
+            ],
+        },
+    },
+    "root_title": "Elija su idioma",
+}
+
+# ---------------------------------------------------------------- v2 home additions
+T["fr"].update({
+    "chip": "Service partout au Canada",
+    "served_in": "On vous sert en",
+    "badge_dark": ("4 services", "une seule équipe"),
+    "badge_light": ("Soumission gratuite", "Réponse sur WhatsApp"),
+    "feats": [("doc", "Prix fixe écrit", "Le total connu avant de commencer."),
+              ("tag", "Étiqueté par pièce", "Chaque boîte arrive au bon endroit."),
+              ("team", "Une seule équipe", "Du premier carton à la remise des clés."),
+              ("home", "Lieux laissés propres", "Prêts pour l'inspection.")],
+    "facts": [("grid", "4", "services, un seul contact"), ("pin", "10", "provinces desservies"),
+              ("chat", "3", "langues : FR, EN, ES"), ("doc", "1", "prix fixe, écrit d'avance")],
+    "work_all": "Photos réelles, sans retouche",
+})
+T["en"].update({
+    "chip": "Serving all of Canada",
+    "served_in": "We serve you in",
+    "badge_dark": ("4 services", "one single team"),
+    "badge_light": ("Free quote", "Reply on WhatsApp"),
+    "feats": [("doc", "Fixed written price", "You know the total before we start."),
+              ("tag", "Labelled by room", "Every box lands in the right place."),
+              ("team", "One single team", "From the first box to the key handover."),
+              ("home", "Left spotless", "Ready for inspection.")],
+    "facts": [("grid", "4", "services, one contact"), ("pin", "10", "provinces served"),
+              ("chat", "3", "languages: EN, FR, ES"), ("doc", "1", "fixed price, in writing")],
+    "work_all": "Real photos, no retouching",
+})
+T["es"].update({
+    "chip": "Servicio en todo Canadá",
+    "served_in": "Le atendemos en",
+    "badge_dark": ("4 servicios", "un solo equipo"),
+    "badge_light": ("Cotización gratis", "Respuesta por WhatsApp"),
+    "feats": [("doc", "Precio fijo por escrito", "Conoce el total antes de empezar."),
+              ("tag", "Etiquetado por habitación", "Cada caja llega a su lugar."),
+              ("team", "Un solo equipo", "De la primera caja a la entrega de llaves."),
+              ("home", "Todo queda limpio", "Listo para la inspección.")],
+    "facts": [("grid", "4", "servicios, un solo contacto"), ("pin", "10", "provincias atendidas"),
+              ("chat", "3", "idiomas: ES, FR, EN"), ("doc", "1", "precio fijo, por escrito")],
+    "work_all": "Fotos reales, sin retoques",
+})
+
+# ---------------------------------------------------------------- v3: map + custom select
+PROV_CODES = [["QC"], ["ON"], ["BC"], ["AB"], ["MB", "SK"], ["NB", "NS", "PE", "NL"]]
+CITIES = [  # name per lang, lon, lat, label anchor (dx, dy, text-anchor) or None
+    ({"fr": "Vancouver", "en": "Vancouver", "es": "Vancouver"}, -123.12, 49.28, (-10, -16, "start")),
+    ({"fr": "Victoria", "en": "Victoria", "es": "Victoria"}, -123.37, 48.43, None),
+    ({"fr": "Kelowna", "en": "Kelowna", "es": "Kelowna"}, -119.50, 49.89, None),
+    ({"fr": "Calgary", "en": "Calgary", "es": "Calgary"}, -114.07, 51.05, (0, 24, "middle")),
+    ({"fr": "Edmonton", "en": "Edmonton", "es": "Edmonton"}, -113.49, 53.55, (0, -12, "middle")),
+    ({"fr": "Saskatoon", "en": "Saskatoon", "es": "Saskatoon"}, -106.67, 52.13, None),
+    ({"fr": "Regina", "en": "Regina", "es": "Regina"}, -104.61, 50.45, (0, 24, "middle")),
+    ({"fr": "Winnipeg", "en": "Winnipeg", "es": "Winnipeg"}, -97.14, 49.90, (0, 24, "middle")),
+    ({"fr": "Toronto", "en": "Toronto", "es": "Toronto"}, -79.38, 43.65, (-12, 6, "end")),
+    ({"fr": "Ottawa", "en": "Ottawa", "es": "Ottawa"}, -75.70, 45.42, (-10, -10, "end")),
+    ({"fr": "Montréal", "en": "Montreal", "es": "Montreal"}, -73.57, 45.50, (12, 20, "start")),
+    ({"fr": "Québec", "en": "Quebec City", "es": "Quebec"}, -71.21, 46.81, (-10, -12, "end")),
+    ({"fr": "Sherbrooke", "en": "Sherbrooke", "es": "Sherbrooke"}, -71.89, 45.40, None),
+    ({"fr": "Moncton", "en": "Moncton", "es": "Moncton"}, -64.78, 46.09, None),
+    ({"fr": "Halifax", "en": "Halifax", "es": "Halifax"}, -63.58, 44.65, (6, 30, "middle")),
+    ({"fr": "St. John's", "en": "St. John's", "es": "St. John's"}, -52.71, 47.56, (-4, 32, "end")),
+]
+T["fr"].update({"map_alt": "Carte du Canada : les dix provinces desservies", "map_legend_on": "Provinces desservies", "map_legend_off": "Territoires sur demande",
+                "f_service_err": "Choisissez un service"})
+T["en"].update({"map_alt": "Map of Canada showing the ten provinces we serve", "map_legend_on": "Provinces served", "map_legend_off": "Territories on request",
+                "f_service_err": "Choose a service"})
+T["es"].update({"map_alt": "Mapa de Canadá con las diez provincias atendidas", "map_legend_on": "Provincias atendidas", "map_legend_off": "Territorios bajo consulta",
+                "f_service_err": "Elija un servicio"})
+
+# Extra photos for the service-page carousel: (image, {lang: alt})
+STRIP_EXTRA = {
+    "moving": [("moving-truck-loaded-2", {"fr": "Camion chargé, prêt à partir", "en": "Loaded truck, ready to go", "es": "Camión cargado, listo para salir"})],
+    "cleaning": [],
+    "renovation": [
+        ("parquet-before", {"fr": "Parquet avant le sablage", "en": "Parquet before sanding", "es": "Parquet antes del lijado"}),
+        ("painting-prep-kitchen", {"fr": "Cuisine protégée avant la peinture", "en": "Kitchen protected before painting", "es": "Cocina protegida antes de pintar"}),
+        ("painting-protection", {"fr": "Protection des surfaces avant les travaux", "en": "Surfaces protected before the work", "es": "Superficies protegidas antes de la obra"}),
+        ("groundwork-team", {"fr": "Équipe en préparation de terrain", "en": "Crew preparing the ground", "es": "Equipo preparando el terreno"}),
+    ],
+    "clearout": [("moving-boxes-room", {"fr": "Pièce préparée pour l'évacuation", "en": "Room prepared for removal", "es": "Habitación preparada para el vaciado"})],
+}
+
+# ---------------------------------------------------------------- extra FAQ entries
+_FAQ_MORE = {
+    "fr": {
+        "home": [
+            ("Peut-on combiner plusieurs services ?", "Oui. Déménagement, ménage, rénovation et débarras dans une seule soumission, avec la même équipe."),
+            ("Le prix peut-il changer le jour J ?", "Non, le prix de la soumission est fixe. Il ne change que si vous ajoutez du volume ou des travaux, et toujours avec votre accord avant."),
+            ("Que faut-il envoyer pour une soumission ?", "Des photos des pièces, les adresses, l'étage ou l'ascenseur, et la date souhaitée. Une courte vidéo suffit aussi."),
+            ("Travaillez-vous le soir ou la fin de semaine ?", "Oui, sur demande et selon les disponibilités. Précisez-le dans votre demande."),
+        ],
+        "moving": [
+            ("Démontez-vous et remontez-vous les meubles ?", "Oui. Lits, tables et armoires sont démontés, emballés et remontés à l'arrivée."),
+            ("Protégez-vous les planchers et les escaliers ?", "Oui. Planchers, cadres de porte et rampes sont protégés aux deux adresses."),
+            ("Faites-vous les petits déménagements ?", "Oui, même pour quelques meubles ou un studio. Le prix suit le volume réel."),
+        ],
+        "cleaning": [
+            ("Que comprend le ménage de fin de bail ?", "Cuisine, électroménagers dedans et dehors, armoires, salle de bain, planchers, plinthes et fenêtres intérieures."),
+            ("Faites-vous le ménage après des travaux ?", "Oui. On retire la poussière de chantier sur toutes les surfaces, planchers compris."),
+            ("Et si un détail n'est pas propre ?", "On fait le tour avec vous avant de partir et on corrige sur place."),
+        ],
+        "renovation": [
+            ("Quels travaux faites-vous ?", "Planchers, peinture, céramique, terrasses et remise en état complète d'un logement."),
+            ("Combien de temps durent les travaux ?", "Selon l'ampleur. La soumission indique les dates de début et de fin."),
+            ("Le chantier reste-t-il propre ?", "Oui. On protège les surfaces pendant les travaux et on nettoie à la fin."),
+        ],
+        "clearout": [
+            ("Videz-vous les garages, sous-sols et cabanons ?", "Oui, ainsi que les greniers, les locaux commerciaux et les logements complets."),
+            ("Intervenez-vous après une succession ?", "Oui, avec discrétion. On met de côté ce que la famille veut garder."),
+            ("Pouvez-vous faire le ménage après le débarras ?", "Oui. L'équipe de ménage enchaîne et le logement est prêt à remettre."),
+        ],
+    },
+    "en": {
+        "home": [
+            ("Can I combine several services?", "Yes. Moving, cleaning, renovation and clear-out in a single quote, with the same crew."),
+            ("Can the price change on moving day?", "No, the quoted price is fixed. It only changes if you add items or work, and always with your approval first."),
+            ("What do you need for a quote?", "Photos of the rooms, the addresses, floor or elevator, and your preferred date. A short video works too."),
+            ("Do you work evenings or weekends?", "Yes, on request and subject to availability. Mention it in your request."),
+        ],
+        "moving": [
+            ("Do you take apart and reassemble furniture?", "Yes. Beds, tables and wardrobes are taken apart, wrapped and put back together on arrival."),
+            ("Do you protect floors and stairs?", "Yes. Floors, door frames and railings are protected at both addresses."),
+            ("Do you take small moves?", "Yes, even a few pieces of furniture or a studio. The price follows the actual volume."),
+        ],
+        "cleaning": [
+            ("What does a move-out cleaning include?", "Kitchen, appliances inside and out, cabinets, bathroom, floors, baseboards and interior windows."),
+            ("Do you clean after renovation work?", "Yes. We remove construction dust from every surface, floors included."),
+            ("What if something isn't clean?", "We walk through with you before leaving and fix it on the spot."),
+        ],
+        "renovation": [
+            ("What work do you do?", "Floors, painting, tiling, patios and full refreshes of a home."),
+            ("How long does the work take?", "It depends on the scope. The quote gives the start and end dates."),
+            ("Is the site kept clean?", "Yes. Surfaces are protected during the work and cleaned at the end."),
+        ],
+        "clearout": [
+            ("Do you clear garages, basements and sheds?", "Yes, as well as attics, commercial spaces and entire homes."),
+            ("Do you handle estate clear-outs?", "Yes, discreetly. We set aside anything the family wants to keep."),
+            ("Can you clean after the clear-out?", "Yes. The cleaning crew follows and the place is ready to hand over."),
+        ],
+    },
+    "es": {
+        "home": [
+            ("¿Puedo combinar varios servicios?", "Sí. Mudanza, limpieza, renovación y vaciado en un solo presupuesto, con el mismo equipo."),
+            ("¿Puede cambiar el precio el día de la mudanza?", "No, el precio del presupuesto es fijo. Solo cambia si añade volumen o trabajos, y siempre con su aprobación antes."),
+            ("¿Qué necesitan para el presupuesto?", "Fotos de las habitaciones, las direcciones, el piso o ascensor y la fecha deseada. Un video corto también sirve."),
+            ("¿Trabajan de noche o los fines de semana?", "Sí, a pedido y según disponibilidad. Indíquelo en su solicitud."),
+        ],
+        "moving": [
+            ("¿Desmontan y montan los muebles?", "Sí. Camas, mesas y armarios se desmontan, se embalan y se montan al llegar."),
+            ("¿Protegen pisos y escaleras?", "Sí. Pisos, marcos de puertas y barandas quedan protegidos en ambas direcciones."),
+            ("¿Hacen mudanzas pequeñas?", "Sí, incluso pocos muebles o un estudio. El precio sigue el volumen real."),
+        ],
+        "cleaning": [
+            ("¿Qué incluye la limpieza de fin de contrato?", "Cocina, electrodomésticos por dentro y por fuera, armarios, baño, pisos, zócalos y ventanas interiores."),
+            ("¿Limpian después de una obra?", "Sí. Quitamos el polvo de obra de todas las superficies, pisos incluidos."),
+            ("¿Y si algo no queda limpio?", "Lo revisamos con usted antes de irnos y lo corregimos en el momento."),
+        ],
+        "renovation": [
+            ("¿Qué trabajos hacen?", "Pisos, pintura, cerámica, terrazas y puesta a punto completa de una vivienda."),
+            ("¿Cuánto dura la obra?", "Depende del alcance. El presupuesto indica las fechas de inicio y fin."),
+            ("¿La obra se mantiene limpia?", "Sí. Protegemos las superficies durante la obra y limpiamos al final."),
+        ],
+        "clearout": [
+            ("¿Vacían garajes, sótanos y cobertizos?", "Sí, y también desvanes, locales comerciales y viviendas completas."),
+            ("¿Trabajan en vaciados por herencia?", "Sí, con discreción. Apartamos lo que la familia quiere conservar."),
+            ("¿Pueden limpiar después del vaciado?", "Sí. El equipo de limpieza sigue y la vivienda queda lista para entregar."),
+        ],
+    },
+}
+for _l, _d in _FAQ_MORE.items():
+    T[_l]["faq"] = list(T[_l]["faq"]) + _d["home"]
+    for _s in SERVICES:
+        T[_l]["svc"][_s]["faq"] = list(T[_l]["svc"][_s]["faq"]) + _d[_s]
+
+# ---------------------------------------------------------------- form sent by email (Resend)
+T["fr"].update({"f_send": "Envoyer la demande", "f_wa": "WhatsApp",
+    "f_hint": "Votre demande arrive directement dans notre boîte courriel. Nous vous répondons par téléphone ou courriel.",
+    "f_sending": "Envoi…", "f_ok": "Merci ! Votre demande est envoyée. Nous vous répondons rapidement.",
+    "f_err": "L'envoi a échoué. Réessayez ou écrivez-nous sur WhatsApp."})
+T["en"].update({"f_send": "Send request", "f_wa": "WhatsApp",
+    "f_hint": "Your request goes straight to our inbox. We reply by phone or email.",
+    "f_sending": "Sending…", "f_ok": "Thank you! Your request has been sent. We'll get back to you shortly.",
+    "f_err": "Sending failed. Please try again or message us on WhatsApp."})
+T["es"].update({"f_send": "Enviar solicitud", "f_wa": "WhatsApp",
+    "f_hint": "Su solicitud llega directo a nuestro correo. Le respondemos por teléfono o correo.",
+    "f_sending": "Enviando…", "f_ok": "¡Gracias! Su solicitud fue enviada. Le respondemos pronto.",
+    "f_err": "No se pudo enviar. Inténtelo de nuevo o escríbanos por WhatsApp."})

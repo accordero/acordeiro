@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/css/site.css">
+<style>
+body{margin:0;width:1200px;height:630px;overflow:hidden}
+.og{position:relative;width:1200px;height:630px;background:var(--char);display:grid;grid-template-columns:600px 600px}
+.og__l{padding:56px 56px 52px;display:flex;flex-direction:column;justify-content:space-between}
+.og__brand{display:flex;align-items:center;gap:16px;color:#fff;font-family:var(--f-head);font-stretch:112%;font-weight:760;font-size:30px;letter-spacing:-.02em}
+.og__brand img{width:84px}
+.og h1{color:#fff;font-size:58px;line-height:1.04}
+.og h1 span{color:#5AB6EA}
+.og__svc{color:#B9BEC6;font-size:24px;font-weight:550}
+.og__r{position:relative}
+.og__r img{width:100%;height:100%;object-fit:cover}
+.mark{display:none}
+</style></head><body>
+<div class="og"><div class="og__l">
+<div class="og__brand"><img src="/assets/img/logo-mark-light.svg">GC Cordeiro</div>
+<h1 id="h"></h1>
+<div class="og__svc" id="s"></div>
+</div><div class="og__r"><img src="/assets/img/work/moving-wrapped-furniture-1000.webp"></div></div>
+<script>
+var L={fr:['Déménagement, ménage et rénovation <span>partout au Canada</span>','Soumission gratuite · WhatsApp'],
+en:['Moving, cleaning and renovation <span>across Canada</span>','Free quote · WhatsApp'],
+es:['Mudanzas, limpieza y renovación <span>en todo Canadá</span>','Cotización gratis · WhatsApp'],
+icon:null};
+var k=location.hash.slice(1)||'fr';
+if(k==='icon'){document.body.innerHTML='<div style="width:512px;height:512px;display:grid;place-items:center;background:#fff"><img src="/assets/img/logo-mark.svg" style="width:440px"></div>'}
+else{document.getElementById('h').innerHTML=L[k][0];document.getElementById('s').textContent=L[k][1];}
+</script></body></html>

@@ -1,0 +1,167 @@
+{
+"moving-wrapped-furniture": {
+"w": 1600,
+"h": 1200,
+"sizes": [
+600,
+1000,
+1600
+]
+},
+"moving-truck-loaded": {
+"w": 1200,
+"h": 1600,
+"sizes": [
+600,
+1000
+]
+},
+"moving-truck-loaded-2": {
+"w": 1200,
+"h": 1600,
+"sizes": [
+600,
+1000
+]
+},
+"moving-boxes-room": {
+"w": 1600,
+"h": 1200,
+"sizes": [
+600,
+1000,
+1600
+]
+},
+"moving-boxes-stacked": {
+"w": 1200,
+"h": 1600,
+"sizes": [
+600,
+1000
+]
+},
+"tile-floor-marble": {
+"w": 1600,
+"h": 1200,
+"sizes": [
+600,
+1000,
+1600
+]
+},
+"oak-floor-empty-room": {
+"w": 1600,
+"h": 1200,
+"sizes": [
+600,
+1000,
+1600
+]
+},
+"living-room-renovated": {
+"w": 1600,
+"h": 1200,
+"sizes": [
+600,
+1000,
+1600
+]
+},
+"wall-tiling": {
+"w": 1200,
+"h": 1600,
+"sizes": [
+600,
+1000
+]
+},
+"parquet-before": {
+"w": 900,
+"h": 1600,
+"sizes": [
+600
+]
+},
+"parquet-after": {
+"w": 900,
+"h": 1600,
+"sizes": [
+600
+]
+},
+"painting-protection": {
+"w": 1600,
+"h": 1200,
+"sizes": [
+600,
+1000,
+1600
+]
+},
+"painting-prep-kitchen": {
+"w": 1600,
+"h": 1200,
+"sizes": [
+600,
+1000,
+1600
+]
+},
+"painting-tools": {
+"w": 1600,
+"h": 1200,
+"sizes": [
+600,
+1000,
+1600
+]
+},
+"cleaning-floor-machine": {
+"w": 423,
+"h": 283,
+"sizes": [
+423
+]
+},
+"garage-concrete": {
+"w": 1200,
+"h": 1600,
+"sizes": [
+600,
+1000
+]
+},
+"groundwork-compactor": {
+"w": 1200,
+"h": 1600,
+"sizes": [
+600,
+1000
+]
+},
+"groundwork-team": {
+"w": 1200,
+"h": 1600,
+"sizes": [
+600,
+1000
+]
+},
+"patio-tiles": {
+"w": 1600,
+"h": 1200,
+"sizes": [
+600,
+1000,
+1600
+]
+},
+"kitchen-clean": {
+"w": 611,
+"h": 458,
+"sizes": [
+600
+]
+}
+}
